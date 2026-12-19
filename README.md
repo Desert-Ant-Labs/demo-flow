@@ -35,7 +35,6 @@ Homebrew 6 asks you to approve a tap when you add it first. Approving it covers 
 - The meeting notes template transcribes a call as it happens and labels who said what. Flow records you from the microphone and everyone else from system audio. Flow saves the notes under the meeting's title from your calendar. Click the floater to read the transcript in a see-through window that you can move anywhere, and to name the voices.
 - Clips cuts the moments worth sharing out of a talk or a podcast, with the captions burned into the picture or saved beside each clip. Uhm lists every uh, um, and hmm with its time.
 - Title writes a short title and a one- or two-sentence description for a transcript or any other text. Align moves the word timings from Voz onto the audio, so captions and cuts land on the word. Groove finds the tempo, beats, drum hits, and sections of a song.
-- Flow opens the flow files of the [desertant CLI](https://github.com/Desert-Ant-Labs/desert-ant-cli), and a flow runs the same in both. Run `da flow new podcast-clips` and open the file it writes in Flow.
 - Copy Link to Flow puts a flow.desertant.com link on the clipboard, with the whole flow in the link. Open Link from Clipboard opens that link in Flow.
 
 <picture>

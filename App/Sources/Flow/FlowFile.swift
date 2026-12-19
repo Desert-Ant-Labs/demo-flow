@@ -1,10 +1,10 @@
 import Foundation
 import Yams
 
-/// A flow as YAML, the same format the web app and the desertant CLI read and
-/// write: each step names what it uses ("step.output") and its settings. A
-/// flow laid out by hand also keeps each step's place on the canvas (`at`),
-/// which the others ignore.
+/// A flow as YAML, the same format the web app reads and writes: each step
+/// names what it uses ("step.output") and its settings. A flow laid out by
+/// hand also keeps each step's place on the canvas (`at`), which the web app
+/// ignores.
 enum FlowFile {
     static let header = "# Desert Ant Flow. Open it in Desert Ant Flow for Mac or at https://flow.desertant.com.\n"
 
@@ -60,21 +60,10 @@ enum FlowFile {
                 placed = true
             }
             graph.nodes.append(Node(id: id, type: def.type, position: position, params: params))
-            var wired = Set<String>()
             for (handle, from) in (s["uses"] as? [String: Any]) ?? [:] {
                 let parts = "\(from)".split(separator: ".", maxSplits: 1).map(String.init)
                 guard parts.count == 2, ids.contains(parts[0]) else { continue }
                 graph.edges.append(Edge(source: parts[0], sourceHandle: parts[1], target: id, targetHandle: handle))
-                wired.insert(handle)
-            }
-            // A step written without an id is written the CLI's short way, and
-            // its inputs are filled in as the CLI fills them. Every other
-            // step's wires are all in the file.
-            let earlier = graph.nodes.dropLast().reversed()
-            for port in def.inputs where s["id"] == nil && !wired.contains(port.id) {
-                if let (source, output) = implied(port, before: earlier) {
-                    graph.edges.append(Edge(source: source, sourceHandle: output, target: id, targetHandle: port.id))
-                }
             }
         }
         // A wire that closes a loop is dropped, so the flow can still run.
@@ -87,25 +76,6 @@ enum FlowFile {
         graph.edges = kept
         graph.meta.arranged = placed
         return graph
-    }
-
-    /// Where an input the file leaves out of `uses` comes from, as the CLI
-    /// reads it: the nearest earlier step with an output of the same name, or
-    /// for a required input the nearest with an output of a type that fits.
-    /// Of several that fit, a step's first output, when it is one of them.
-    private static func implied(_ port: Port, before earlier: ReversedCollection<ArraySlice<Node>>) -> (String, String)? {
-        for n in earlier {
-            if let out = n.def?.outputs.first(where: { $0.id == port.id }), out.type.fits(port.type) { return (n.id, out.id) }
-        }
-        guard !port.optional else { return nil }
-        for n in earlier {
-            guard let outputs = n.def?.outputs else { continue }
-            let fit = outputs.filter { port.type == .any || $0.type == port.type }
-            if fit.count == 1 { return (n.id, fit[0].id) }
-            if let first = outputs.first, fit.contains(where: { $0.id == first.id }) { return (n.id, first.id) }
-            if !fit.isEmpty { return nil }
-        }
-        return nil
     }
 
     /// How many values a YAML tree holds, each use of a repeated part

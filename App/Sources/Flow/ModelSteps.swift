@@ -375,9 +375,8 @@ enum ModelSteps {
         type: "toxic", title: "Toxic", description: "Hateful, abusive, or threatening text",
         category: .model, model: .toxic,
         inputs: [Port(id: "text", type: .text, label: "Text")],
-        outputs: [Port(id: "toxic", type: .any, label: "Is toxic"), Port(id: "flags", type: .any, label: "Flags"),
-                  Port(id: "targets", type: .any, label: "Who it targets"), Port(id: "score", type: .any, label: "Score"),
-                  Port(id: "content", type: .any, label: "What it does"),
+        outputs: [Port(id: "toxic", type: .any, label: "Is toxic"), Port(id: "score", type: .any, label: "Score"),
+                  Port(id: "content", type: .any, label: "What it does"), Port(id: "targets", type: .any, label: "Who it targets"),
                   Port(id: "text", type: .text, label: "Text")],
         pick: Pick(defaults: ["toxic", "content"])
     ) { run in
@@ -385,8 +384,7 @@ enum ModelSteps {
         let t = try await run.context.timed { try await ModelHub.toxic.analyze(text) }
         return [
             "toxic": .bool(t.isToxic), "score": .number(t.score),
-            "content": .list(t.content.map { .text($0) }), "flags": .list(t.content.map { .text($0) }),
-            "targets": .list(t.targets.map { .text($0) }),
+            "content": .list(t.content.map { .text($0) }), "targets": .list(t.targets.map { .text($0) }),
             "text": .text(text),
         ]
     }
