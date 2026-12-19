@@ -2,6 +2,8 @@ flow: 1
 title: Clean notes from a voice memo
 description: Transcribes a voice note and masks the personal details, and gives you the recording with the room noise taken out. Record your own to try it.
 summary: "Transcribe a voice note, mask it, and clean up the audio."
+usecase: notes
+featured: true
 steps:
   - id: in
     type: audio

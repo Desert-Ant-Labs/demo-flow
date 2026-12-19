@@ -31,7 +31,7 @@ struct StepBody: View {
     nonisolated static func has(_ type: String) -> Bool {
         ["call", "watch", "schedule", "shortcut", "text", "textlist", "audio", "record", "image", "photos", "sketch", "whiteboard", "cleanboard", "if", "list",
          "template", "join", "ask", "convert", "readtext", "table", "gallery", "view", "folder", "files", "rename", "copy", "speak", "clear", "gist", "emo",
-         "moderator", "redact", "who", "clips"].contains(type)
+         "moderator", "redact", "who", "clips", "align", "foreach"].contains(type)
     }
 
     var body: some View {
@@ -153,6 +153,17 @@ struct StepBody: View {
             TextField("Names, in order of speaking", text: p.text("names"))
                 .textFieldStyle(.roundedBorder)
         case "clips": ClipsBody(node: node)
+        case "foreach":
+            Picker("Split into", selection: p.text("mode", "lines")) {
+                Text("Each line").tag("lines"); Text("Each sentence").tag("sentences")
+                Text("Each paragraph").tag("paragraphs"); Text("Each word").tag("words")
+            }
+        case "align":
+            Picker("Language", selection: p.text("language", "en")) {
+                ForEach([("en", "English"), ("es", "Spanish"), ("fr", "French"), ("it", "Italian"), ("pt", "Portuguese"),
+                         ("de", "German"), ("ja", "Japanese"), ("ko", "Korean"), ("zh", "Chinese")], id: \.0) { Text($0.1).tag($0.0) }
+            }
+            .disabled(actions.graph.incoming(node.id).contains { $0.targetHandle == "language" })
         default:
             EmptyView()
         }

@@ -1,0 +1,70 @@
+flow: 1
+title: Flag abuse in buyer chat, in any language
+description: Checks buyer messages in eight languages for hate, abuse, and threats, and flags the ones a person should review before the seller sees them. Add messages in your own language to try it.
+summary: "Flag abusive buyer messages for review, in eight languages."
+usecase: marketplace
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - Ist das Fahrrad noch zu haben? Ich könnte morgen vorbeikommen.
+        - Für den Schrott willst du 450? Du bist doch nicht ganz dicht, du Idiot.
+        - Is de stoel nog beschikbaar? Ik kan zaterdag ophalen.
+        - Ik weet waar je woont. Als je niet betaalt, kom ik je in elkaar slaan.
+        - Bonjour, le fauteuil est-il toujours disponible ?
+        - Eres un estafador de mierda, nadie te va a comprar esa basura.
+        - Posso pagare in contanti al ritiro?
+        - Czy cena jest do negocjacji?
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: tongue
+    type: tongue
+    uses:
+      text: each.item
+  - id: toxic
+    type: toxic
+    uses:
+      text: each.item
+  - id: language
+    type: template
+    uses:
+      a: tongue.language
+    with:
+      template: "{{a|lang}}"
+  - id: if
+    type: if
+    uses:
+      value: each.item
+      test: toxic.toxic
+    with:
+      op: truthy
+  - id: review
+    type: template
+    uses:
+      a: if.yes
+    with:
+      template: Flag for review
+  - id: send
+    type: template
+    uses:
+      a: if.no
+    with:
+      template: Send
+  - id: next
+    type: merge
+    uses:
+      a: review.text
+      b: send.text
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: language.text
+      c: next.value
+    with:
+      columns: Message, Language, Next step

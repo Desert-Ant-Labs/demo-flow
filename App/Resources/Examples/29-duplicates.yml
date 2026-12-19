@@ -1,0 +1,27 @@
+flow: 1
+title: Clear out near-duplicates
+description: Finds the shots that are nearly the same, keeps the best of each set, and puts the rest aside. Add your own camera roll to try it.
+summary: "Keep the best of each set of similar photos."
+usecase: photos
+featured: true
+steps:
+  - id: in
+    type: photos
+    with:
+      samples:
+        - /samples/people/redhead-selfie-by-mural.jpg
+        - /samples/redhead-selfie-by-mural.jpg
+        - /samples/people/redhead-selfie-graffiti-wall.jpg
+        - /samples/people/two-women-laughing-with-phones.jpg
+        - /samples/people/two-women-sharing-phones-laughing.jpg
+        - /samples/people/woman-looking-up-blue-sky.jpg
+        - /samples/people/woman-still-in-crosswalk-blur.jpg
+        - /samples/people/woman-standing-still-in-crowd.jpg
+  - id: duplicates
+    type: duplicates
+    uses:
+      photos: in.photos
+  - id: show
+    type: view
+    uses:
+      value: duplicates.keep

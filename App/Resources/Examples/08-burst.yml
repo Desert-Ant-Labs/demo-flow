@@ -2,6 +2,8 @@ flow: 1
 title: Pick the keeper from a burst
 description: Picks the best photo from a set. Add your own burst to try it.
 summary: "Keep the best photo from a set."
+usecase: photos
+featured: true
 steps:
   - id: in
     type: photos
@@ -12,10 +14,14 @@ steps:
         - /samples/people/woman-looking-up-blue-sky.jpg
         - /samples/people/redhead-selfie-by-mural.jpg
         - /samples/people/woman-still-in-crosswalk-blur.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - keeper
@@ -25,12 +31,12 @@ steps:
   - id: best
     type: best
     uses:
-      items: in.photos
+      items: each.item
       scores: eye.keeper
   - id: table
     type: table
     uses:
-      a: in.photos
+      a: each.item
       b: eye.keeper
       c: eye.eyesOpen
     with:

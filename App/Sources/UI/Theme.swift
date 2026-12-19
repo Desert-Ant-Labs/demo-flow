@@ -37,6 +37,9 @@ enum Theme {
         case "sage": (rgb(0xADB49C), ink, inkTag)
         case "rosewood": (rgb(0xCC9087), ink, inkTag)
         case "dusty-pink": (rgb(0xB6969D), ink, inkTag)
+        case "faun": (rgb(0xCEC4BB), ink, inkTag)
+        case "cool-grey": (rgb(0xDCDEDF), ink, inkTag)
+        case "chocolate": (rgb(0x2E241B), cream, rgb(0xFBFAF4, 0.05))
         default: (rgb(0xF2F1EB), ink, inkTag)
         }
     }

@@ -104,6 +104,8 @@ case "$INPUT" in
 esac
 
 [ -d "$APP" ] || { echo "No app at $APP"; exit 1; }
+KEY=$(/usr/libexec/PlistBuddy -c "Print :DAL_API_KEY" "$APP/Contents/Info.plist" 2>/dev/null || true)
+[ -n "$KEY" ] || echo "==> No DAL_API_KEY in Secrets.xcconfig, so the app has no Desert Ant API key"
 
 # Sparkle's helpers need our signature for notarization.
 SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"

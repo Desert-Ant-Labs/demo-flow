@@ -1,0 +1,60 @@
+flow: 1
+title: A second look before a hurtful message is posted
+description: Scores each draft for hate, abuse, and threats before it's sent. A high score asks the sender whether to rewrite it, and the rest go straight out. Type your own drafts to try it.
+summary: "Ask the sender to rewrite a hurtful message before it's sent."
+usecase: chat
+featured: true
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - Running ten minutes late, save me a seat!
+        - You're useless, you ruin every plan we make.
+        - Happy birthday! Have the best day 🎉
+        - If you show up tonight I'll break your face.
+        - Est-ce que quelqu'un a vu mes clés ?
+        - Ihr seid alle so dumm, ich hasse euch.
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: toxic
+    type: toxic
+    uses:
+      text: each.item
+  - id: if
+    type: if
+    uses:
+      value: each.item
+      test: toxic.score
+    with:
+      op: above
+      operand: "0.5"
+  - id: ask
+    type: template
+    uses:
+      a: if.yes
+    with:
+      template: Ask if they want to rewrite it
+  - id: send
+    type: template
+    uses:
+      a: if.no
+    with:
+      template: Send
+  - id: next
+    type: merge
+    uses:
+      a: ask.text
+      b: send.text
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: toxic.score
+      c: next.value
+    with:
+      columns: Draft, Score, What happens

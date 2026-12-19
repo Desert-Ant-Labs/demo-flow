@@ -1,0 +1,23 @@
+flow: 1
+title: Word timings tight enough for captions
+description: Transcribes a speech with Voz, then has Align move each word's start and end onto the moment it is spoken, ready to caption or cut on. Record your own to try it.
+summary: "Transcribe a speech and tighten every word's timing."
+usecase: audio
+steps:
+  - id: in
+    type: audio
+    with:
+      sample: /samples/jfk.wav
+  - id: voz
+    type: voz
+    uses:
+      audio: in.audio
+  - id: align
+    type: align
+    uses:
+      audio: in.audio
+      words: voz.words
+  - id: table
+    type: table
+    uses:
+      a: align.words

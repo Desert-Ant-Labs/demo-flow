@@ -2,8 +2,8 @@ import Foundation
 import NaturalLanguage
 
 /// The pieces a text can be split into.
-enum Segment {
-    case lines, sentences, paragraphs
+enum Segment: String {
+    case lines, sentences, paragraphs, words
 
     func split(_ text: String) -> [String] {
         let trimmed = { (s: Substring) in s.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -13,8 +13,8 @@ enum Segment {
             pieces = text.split(whereSeparator: \.isNewline).map(trimmed)
         case .paragraphs:
             pieces = text.split(separator: #/\n\s*\n/#).map(trimmed)
-        case .sentences:
-            let tokenizer = NLTokenizer(unit: .sentence)
+        case .sentences, .words:
+            let tokenizer = NLTokenizer(unit: self == .words ? .word : .sentence)
             tokenizer.string = text
             pieces = tokenizer.tokens(for: text.startIndex..<text.endIndex).map { trimmed(text[$0]) }
         }
@@ -155,7 +155,27 @@ extension Value {
 }
 
 enum LogicSteps {
-    static let all: [StepDef] = [ifElse, merge, list, best, template, join]
+    static let all: [StepDef] = [forEach, ifElse, merge, list, best, template, join]
+
+    static let forEach = StepDef(
+        type: "foreach", title: "For each", description: "Run the next steps once per item: lines, sentences, words, or a list",
+        category: .logic,
+        inputs: [Port(id: "items", type: .any, label: "List or text", list: true)],
+        outputs: [Port(id: "item", type: .any, label: "Item"), Port(id: "index", type: .any, label: "Number"), Port(id: "count", type: .any, label: "Count")],
+        defaults: ["mode": "lines"], noMap: true
+    ) { run in
+        let items: [Value]
+        if case .text(let text)? = run.inputs["items"] {
+            items = (Segment(rawValue: run.params["mode"]?.string ?? "") ?? .lines).split(text).map { .text($0) }
+        } else {
+            items = run.inputs["items"]?.present ?? []
+        }
+        return [
+            "item": .stream(items),
+            "index": .stream(items.indices.map { .number(Double($0 + 1)) }),
+            "count": .number(Double(items.count)),
+        ]
+    }
 
     static let ifElse = StepDef(
         type: "if", title: "Split", description: "Send each value down one of two paths",

@@ -1,0 +1,18 @@
+flow: 1
+title: Find the filler words in an interview
+description: Lists every uh, um, and hmm in an interview with its time, so you know where to cut. Record your own to try it.
+summary: "List the filler words in a recording, with times."
+usecase: audio
+steps:
+  - id: in
+    type: audio
+    with:
+      sample: /samples/clear/interview.wav
+  - id: uhm
+    type: uhm
+    uses:
+      audio: in.audio
+  - id: table
+    type: table
+    uses:
+      a: uhm.fillers

@@ -44,6 +44,9 @@ final class ModelHub {
     nonisolated static let who = WhoRunner()
     nonisolated static let uhm = UhmRunner()
     nonisolated static let clips = ClipsRunner()
+    nonisolated static let align = AlignRunner()
+    nonisolated static let groove = GrooveRunner()
+    nonisolated static let title = TitleRunner()
 
     nonisolated static func runner(_ id: ModelID) -> any ModelRunner {
         switch id {
@@ -62,6 +65,9 @@ final class ModelHub {
         case .who: who
         case .uhm: uhm
         case .clips: clips
+        case .align: align
+        case .groove: groove
+        case .title: title
         }
     }
 
@@ -129,6 +135,9 @@ final class ModelHub {
         case .clips:
             let lines = ["We started this in a garage.", "Nobody thought it would work.", "Now it runs on every phone."]
             _ = try await clips.moments(in: lines.enumerated().map { Sentence(id: $0.offset, text: $0.element, start: Double($0.offset) * 3, end: Double($0.offset) * 3 + 2.5) }, count: 1)
+        case .align: _ = try await align.refine([.init(text: "hello", start: 0.5, end: 1)], audio: silence, language: "en")
+        case .groove: _ = try await groove.analyze(silence, sampleRate: 16_000)
+        case .title: _ = try await title.describe("A short note about the weekend.")
         }
     }
 

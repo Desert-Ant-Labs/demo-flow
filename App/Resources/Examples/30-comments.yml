@@ -1,0 +1,33 @@
+flow: 1
+title: Flag hateful comments for review
+description: Checks each comment for hate, abuse, and threats before it posts, and flags the ones a person should review, with what each one does. Add your own comments to try it.
+summary: "Flag hateful, abusive, or threatening comments for review."
+usecase: chat
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - Great video, the part about the sourdough starter finally made it click for me.
+        - Nobody asked for your opinion, you absolute clown. Delete your channel.
+        - Is the recipe in grams anywhere? I can't find cups here.
+        - I know where you live, and I will hurt you.
+        - Thanks for the subtitles, my dad can follow along now.
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: toxic
+    type: toxic
+    uses:
+      text: each.item
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: toxic.toxic
+      c: toxic.content
+    with:
+      columns: Comment, Flagged, What it does

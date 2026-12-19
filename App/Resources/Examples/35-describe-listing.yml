@@ -1,0 +1,39 @@
+flow: 1
+title: Describe a listing out loud
+description: A seller describes the item into the phone, and the recording becomes the listing, with a title, a one-line summary, and the description, and the personal details masked so the deal stays in the app. Record your own to try it.
+summary: "Turn a spoken description into a listing, with personal details masked."
+usecase: marketplace
+steps:
+  - id: in
+    type: audio
+    with:
+      sample: /samples/listing-bike.wav
+  - id: voz
+    type: voz
+    uses:
+      audio: in.audio
+  - id: redact
+    type: redact
+    uses:
+      text: voz.text
+  - id: title
+    type: title
+    uses:
+      text: redact.text
+  - id: listing
+    type: template
+    uses:
+      a: title.title
+      b: title.description
+      c: redact.text
+    with:
+      template: |-
+        ## {{a}}
+
+        **{{b}}**
+
+        {{c}}
+  - id: show
+    type: view
+    uses:
+      value: listing.text

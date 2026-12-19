@@ -2,6 +2,7 @@ flow: 1
 title: Studio sound from an echoey room
 description: Takes the echo and background noise out of a recording. Play the result, then save it.
 summary: "Take the echo and noise out of a recording."
+usecase: audio
 steps:
   - id: in
     type: audio

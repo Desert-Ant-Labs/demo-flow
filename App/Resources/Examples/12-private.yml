@@ -3,6 +3,8 @@ title: Read a message without exposing it
 description: Masks the personal details in a message and reads its language, topic, and tone. Edit
   the message and the results update.
 summary: "Mask a message and read its language, topic, and tone."
+usecase: chat
+featured: true
 steps:
   - id: in
     type: text

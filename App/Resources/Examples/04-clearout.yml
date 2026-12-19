@@ -2,6 +2,8 @@ flow: 1
 title: Clear out a camera roll
 description: Lists the photos you can delete, with the reason for each.
 summary: "List the photos you can delete, and why."
+usecase: photos
+featured: true
 steps:
   - id: in
     type: photos
@@ -30,17 +32,21 @@ steps:
         - /samples/photos/021.jpg
         - /samples/photos/022.jpg
         - /samples/photos/023.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - reason
   - id: if
     type: if
     uses:
-      value: in.photos
+      value: each.item
       test: eye.reason
     with:
       op: oneOf
@@ -64,4 +70,4 @@ steps:
     uses:
       a: count.result
     with:
-      template: "Photos to clear out: {{a}}"
+      template: "{{a}} photos to clear out"

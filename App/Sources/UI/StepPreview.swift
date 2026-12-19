@@ -6,7 +6,7 @@ struct StepPreview: View {
     let state: StepState
 
     static func has(_ type: String) -> Bool {
-        ModelSteps.all.contains { $0.type == type } || ["if", "merge", "list", "best", "template"].contains(type)
+        ModelSteps.all.contains { $0.type == type } || ["foreach", "if", "merge", "list", "best", "template"].contains(type)
     }
 
     var body: some View {
@@ -83,8 +83,29 @@ struct StepPreview: View {
                     Text("\(clock(clip["durationSec"]?.asNumber ?? 0)), \(clip["text"].asText)").lineLimit(2).foregroundStyle(.secondary)
                 }
             }
+        case "title":
+            if case .stream(let items) = o["title"] {
+                ItemRows(items: items) { ValueView(value: $0) }
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(o["title"].asText).font(.title3.weight(.semibold))
+                    Text(o["description"].asText).foregroundStyle(.secondary)
+                }
+            }
+        case "groove":
+            if case .stream = o["tempo"] { ValueView(value: o["tempo"]) } else {
+                let sections = o["sections"]?.present.count ?? 0, bars = o["bars"]?.present.count ?? 0
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("\(o["tempo"].asText) BPM").font(.title3.weight(.semibold))
+                    Text("\(bars) bars of \(o["beatsPerBar"].asText), \(sections == 1 ? "1 section" : "\(sections) sections")").foregroundStyle(.secondary)
+                }
+            }
+        case "align":
+            Text("\(o["refined"].asText) of \(o["words"]?.present.count ?? 0) words moved").foregroundStyle(.secondary)
         case "duplicates":
             Text("\(o["keep"]?.present.count ?? 0) to keep, \(o["others"]?.present.count ?? 0) near-duplicates").foregroundStyle(.secondary)
+        case "foreach":
+            if let n = o["count"]?.asNumber { Text("\(Int(n)) items, each through the next steps").foregroundStyle(.secondary) }
         case "if":
             if state.inputs["value"]?.isStream == true {
                 Text("\(o["yes"]?.present.count ?? 0) to If, \(o["no"]?.present.count ?? 0) to Else").foregroundStyle(.secondary)

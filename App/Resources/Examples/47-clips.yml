@@ -1,0 +1,25 @@
+flow: 1
+title: The best moments of a reading
+description: Transcribes three minutes of a book reading with Voz, then has Clips cut the three moments that would make the best short clips, best first.
+summary: "Pick the moments of a recording worth a short clip."
+usecase: audio
+steps:
+  - id: in
+    type: audio
+    with:
+      sample: /samples/ant-ventures-3min.wav
+  - id: voz
+    type: voz
+    uses:
+      audio: in.audio
+  - id: clips
+    type: clips
+    uses:
+      audio: in.audio
+      words: voz.words
+    with:
+      count: 3
+  - id: show
+    type: view
+    uses:
+      value: clips.files

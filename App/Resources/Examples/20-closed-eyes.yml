@@ -2,6 +2,7 @@ flow: 1
 title: "Catch the shots with closed eyes"
 description: "Finds the photos where someone has their eyes closed, so you know which to retake."
 summary: "Find the shots with closed eyes."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -15,17 +16,21 @@ steps:
         - /samples/people/woman-yellow-jacket-with-phone.jpg
         - /samples/people/woman-on-beach-with-phone.jpg
         - /samples/people/two-people-on-colorful-street.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - eyesOpen
   - id: if
     type: if
     uses:
-      value: in.photos
+      value: each.item
       test: eye.eyesOpen
     with:
       op: below

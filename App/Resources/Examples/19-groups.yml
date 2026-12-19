@@ -2,6 +2,7 @@ flow: 1
 title: "Split group photos from portraits"
 description: "Puts the photos with two or more faces in one gallery and the portraits in another."
 summary: "Group photos in one pile, portraits in another."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -17,17 +18,21 @@ steps:
         - /samples/people/woman-looking-up-blue-sky.jpg
         - /samples/people/two-people-chatting-against-sky.jpg
         - /samples/people/woman-smiling-at-phone-dark-bg.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - faces
   - id: if
     type: if
     uses:
-      value: in.photos
+      value: each.item
       test: eye.faces
     with:
       op: above

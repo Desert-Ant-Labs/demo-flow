@@ -2,6 +2,8 @@ flow: 1
 title: Rank photos for an album cover
 description: Ranks your photos by how well they would work as an album cover.
 summary: "Rank a phone's photos as album covers."
+usecase: photos
+featured: true
 steps:
   - id: in
     type: photos
@@ -30,10 +32,14 @@ steps:
         - /samples/photos/021.jpg
         - /samples/photos/022.jpg
         - /samples/photos/023.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - type
@@ -42,7 +48,7 @@ steps:
   - id: if
     type: if
     uses:
-      value: in.photos
+      value: each.item
       test: eye.type
     with:
       op: oneOf
@@ -50,7 +56,7 @@ steps:
   - id: table
     type: table
     uses:
-      a: in.photos
+      a: each.item
       b: eye.type
       c: eye.cover
     with:

@@ -2,6 +2,7 @@ flow: 1
 title: Tag a feed of posts
 description: A topic and an emoji for every post. Paste your own feed to try it.
 summary: "A topic and an emoji for every post."
+usecase: chat
 steps:
   - id: in
     type: textlist
@@ -13,20 +14,26 @@ steps:
         - Our first week hiking the Dolomites
         - A beginner's guide to strength training at home
         - The best sci-fi films of the decade
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
   - id: gist
     type: gist
     uses:
-      text: in.items
+      text: each.item
   - id: emo
     type: emo
     uses:
-      text: in.items
+      text: each.item
     with:
       limit: 1
   - id: table
     type: table
     uses:
-      a: in.items
+      a: each.item
       b: gist.top
       c: emo.emoji
     with:

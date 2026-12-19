@@ -1,13 +1,13 @@
 {
-  "originHash" : "0b01cdfe5fd51aad8843635980c012c2e7a73a6f32a0fdeb6cd08d25b8a47e80",
+  "originHash" : "e10f4a3516000d995976fa160d75512a1a63054ef66e118892ea16f08e39a3d8",
   "pins" : [
     {
       "identity" : "desert-ant-core",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Desert-Ant-Labs/desert-ant-core.git",
       "state" : {
-        "revision" : "c34fa2647e0be9d097c60922578c1aea4f3ebc37",
-        "version" : "5.0.0"
+        "revision" : "0e755c45499d00da0fbcdad54c048ddd91626e20",
+        "version" : "7.0.2"
       }
     },
     {

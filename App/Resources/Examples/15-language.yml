@@ -2,6 +2,7 @@ flow: 1
 title: Hear the language of a recording
 description: Names the language of a recording.
 summary: "Name the language of a recording."
+usecase: audio
 steps:
   - id: in
     type: audio

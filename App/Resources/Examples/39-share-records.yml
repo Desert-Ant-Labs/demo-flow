@@ -1,0 +1,34 @@
+flow: 1
+title: Mask personal data before a record is shared
+description: Masks names, addresses, phone numbers, emails, card numbers, and IBANs in records before they're sent to another system, such as an order, a leave request, or a benefits claim. Paste your own records to try it.
+summary: "Mask personal data in records before they're sent to another system."
+usecase: platforms
+featured: true
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - "Order 48213: deliver to Emma Novak, Keizersgracht 120, Amsterdam. Call +31 6 1234 5678 if nobody's home."
+        - "Leave request from Daniel Reed, 3 to 7 March. Contact: daniel.reed@example.com"
+        - "Benefits claim: gym membership for Sophie Laurent, paid with card 4111 1111 1111 1111."
+        - "Demo request from Jonas Becker at Brightline GmbH. Phone 030 1234567."
+        - "Refund of 49 euros to Mike Reyes, IBAN DE89 3704 0044 0532 0130 00."
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: redact
+    type: redact
+    uses:
+      text: each.item
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: redact.text
+      c: redact.count
+    with:
+      columns: Record, What's sent, Details masked

@@ -18,7 +18,7 @@ packages:
     from: 2.10.0
   DesertAntCore:
     url: https://github.com/Desert-Ant-Labs/desert-ant-core.git
-    from: 5.0.0
+    from: 7.0.2
   DesertAntSwift:
     url: https://github.com/Desert-Ant-Labs/desert-ant-swift.git
     from: 2.1.3
@@ -33,6 +33,10 @@ targets:
   Flow:
     type: application
     platform: macOS
+    # Secrets.xcconfig holds the Desert Ant API key and stays out of git.
+    configFiles:
+      Debug: Config.xcconfig
+      Release: Config.xcconfig
     sources:
       - path: App/Sources
       - path: App/AppIcon.icon
@@ -85,7 +89,15 @@ targets:
       - package: DesertAntCore
         product: Clips
       - package: DesertAntCore
+        product: Align
+      - package: DesertAntCore
+        product: Groove
+      - package: DesertAntCore
+        product: Title
+      - package: DesertAntCore
         product: Transcript
+      - package: DesertAntCore
+        product: DesertAnt
       - package: DesertAntSwift
         product: DesertAntUI
       - package: Yams
@@ -109,6 +121,7 @@ targets:
         SUFeedURL: https://github.com/Desert-Ant-Labs/demo-flow/releases/latest/download/appcast.xml
         SUPublicEDKey: W6J9bh7OT4fjiPjLiH3CjXMsEUK5esRKVZ/3d/hO6dY=
         SUEnableAutomaticChecks: true
+        DAL_API_KEY: $(DAL_API_KEY)
         NSMicrophoneUsageDescription: Flow records audio for a flow to work on. The recording stays on this Mac.
         NSCalendarsFullAccessUsageDescription: Flow reads the meeting on your calendar to title its notes. Your calendar never leaves this Mac.
         NSPhotoLibraryUsageDescription: Flow reads the photos you choose for a flow to work on. They stay on this Mac.

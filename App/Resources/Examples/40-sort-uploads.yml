@@ -1,0 +1,41 @@
+flow: 1
+title: Sort uploads into receipts, documents, and photos
+description: Sorts a batch of uploaded files by what they show, so receipts go to expenses, documents to the paperwork, and a screenshot gets a request for the original. Add your own files to try it.
+summary: "Sort uploaded files into receipts, documents, screenshots, and photos."
+usecase: platforms
+steps:
+  - id: in
+    type: photos
+    with:
+      samples:
+        - /samples/photos/016.jpg
+        - /samples/photos/003.jpg
+        - /samples/photos/006.jpg
+        - /samples/photos/001.jpg
+        - /samples/photos/017.jpg
+        - /samples/photos/004.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
+  - id: eye
+    type: eye
+    uses:
+      image: each.item
+    with:
+      fields:
+        - type
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: eye.type
+    with:
+      columns: File, What it is
+  - id: count
+    type: list
+    uses:
+      items: eye.type
+    with:
+      op: most
+      n: 4

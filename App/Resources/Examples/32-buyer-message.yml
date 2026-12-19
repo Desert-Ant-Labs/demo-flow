@@ -1,0 +1,81 @@
+flow: 1
+title: Check a buyer's message before it's sent
+description: Checks each message in a buyer and seller chat. Toxic flags abuse for a person to review, Redact holds back phone numbers and bank details so the deal stays in the app, and everything else is sent. Add your own messages to try it.
+summary: "Flag abuse for review and hold back contact details in buyer chat."
+usecase: marketplace
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - Hi, is the bike still available?
+        - Would you take 380? I could pick it up Saturday morning around 10.
+        - Yes! Text me on 0151 23456789, easier than this app
+        - My IBAN is DE89 3704 0044 0532 0130 00, send the 450 and I will post it Monday
+        - 450? Are you joking? Nobody pays that for your junk, you idiot
+        - Great, see you Saturday morning then.
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: toxic
+    type: toxic
+    uses:
+      text: each.item
+  - id: redact
+    type: redact
+    uses:
+      text: each.item
+  - id: abuse
+    type: if
+    uses:
+      value: each.item
+      test: toxic.toxic
+    with:
+      op: truthy
+  - id: contact
+    type: if
+    uses:
+      value: abuse.no
+      test: redact.count
+    with:
+      op: above
+      operand: "0"
+  - id: review
+    type: template
+    uses:
+      a: abuse.yes
+    with:
+      template: Flag for review
+  - id: hold
+    type: template
+    uses:
+      a: contact.yes
+    with:
+      template: Hold back the contact details
+  - id: send
+    type: template
+    uses:
+      a: contact.no
+    with:
+      template: Send
+  - id: notabuse
+    type: merge
+    uses:
+      a: hold.text
+      b: send.text
+  - id: next
+    type: merge
+    uses:
+      a: review.text
+      b: notabuse.value
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: redact.text
+      c: next.value
+    with:
+      columns: Message, With details masked, Next step

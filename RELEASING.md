@@ -13,6 +13,7 @@ You need these on the Mac:
 - A Developer ID Application certificate in the login keychain. `security find-identity -v -p codesigning | grep "Developer ID Application"` prints its name.
 - A notary profile, made with `xcrun notarytool store-credentials`. If `xcrun notarytool history --keychain-profile <name>` fails, ask a maintainer for the profile's name.
 - The Sparkle EdDSA key in the login keychain, under the account `desert-ant-labs`. The redactor uses the same key, and its public half is `SUPublicEDKey` in `project.yml`. Never print, copy, or commit the private key.
+- The Desert Ant API key in `Secrets.xcconfig`, as `DAL_API_KEY = dal_...`. Git ignores the file. Without it, the release ships with no key. Ask a maintainer for the key.
 - `gh`, logged in with push rights to `Desert-Ant-Labs/demo-flow` and `Desert-Ant-Labs/homebrew-tap`.
 
 Put the certificate name and the profile name in `mise.local.toml`, which git ignores. `mise run package` reads them from there. For example:

@@ -1,0 +1,22 @@
+flow: 1
+title: Name a voice memo
+description: Transcribes a voice note with Voz, then has Title write a title and a one-line description for it. Record your own to try it.
+summary: "Give a voice note a title and a description."
+usecase: notes
+steps:
+  - id: in
+    type: audio
+    with:
+      sample: /samples/voice-memo-2.wav
+  - id: voz
+    type: voz
+    uses:
+      audio: in.audio
+  - id: title
+    type: title
+    uses:
+      text: voz.text
+  - id: show
+    type: view
+    uses:
+      value: title.title

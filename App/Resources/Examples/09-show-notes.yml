@@ -2,6 +2,8 @@ flow: 1
 title: Show notes from three minutes of audio
 description: Turns a recording into show notes with topics and emoji.
 summary: "Turn a recording into show notes."
+usecase: notes
+featured: true
 steps:
   - id: in
     type: audio
@@ -17,10 +19,16 @@ steps:
       text: voz.text
     with:
       limit: 3
+  - id: each
+    type: foreach
+    uses:
+      items: voz.text
+    with:
+      mode: sentences
   - id: gist
     type: gist
     uses:
-      text: voz.sentences
+      text: each.item
   - id: unique
     type: list
     uses:

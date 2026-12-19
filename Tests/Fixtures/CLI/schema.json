@@ -1,876 +1,1877 @@
 {
- "coreVersion": "4.1.0",
- "flowSteps": [
-  {
-   "inputs": [],
-   "outputs": [
+  "composition" : "A command whose `emits` matches another's `accepts.kind` feeds it: pass the --json output as a file through that option, or `-` to read it from stdin. desertant docs pipelines explains the rest.",
+  "coreVersion" : "7.0.1",
+  "exitCodes" : [
     {
-     "id": "text",
-     "type": "text"
+      "code" : 0,
+      "meaning" : "success"
     },
     {
-     "each": true,
-     "id": "lines",
-     "type": "text"
+      "code" : 1,
+      "meaning" : "runtime error, message on stderr"
     },
     {
-     "each": true,
-     "id": "sentences",
-     "type": "text"
-    },
-    {
-     "each": true,
-     "id": "paragraphs",
-     "type": "text"
+      "code" : 64,
+      "meaning" : "usage error, message on stderr"
     }
-   ],
-   "settings": {
-    "text": ""
-   },
-   "type": "text"
-  },
-  {
-   "inputs": [],
-   "outputs": [
+  ],
+  "flowSteps" : [
     {
-     "each": true,
-     "id": "items",
-     "type": "any"
+      "category" : "input",
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        },
+        {
+          "each" : true,
+          "id" : "lines",
+          "type" : "text"
+        },
+        {
+          "each" : true,
+          "id" : "sentences",
+          "type" : "text"
+        },
+        {
+          "each" : true,
+          "id" : "paragraphs",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "text" : ""
+      },
+      "summary" : "Text from the command line, stdin, a file, or the flow itself.",
+      "type" : "text"
+    },
+    {
+      "category" : "input",
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "each" : true,
+          "id" : "items",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "items" : [
+
+        ]
+      },
+      "summary" : "Several texts, one item each: lines on stdin, files, or a list in the flow.",
+      "type" : "textlist"
+    },
+    {
+      "category" : "input",
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "file" : null
+      },
+      "summary" : "An audio or video file.",
+      "type" : "audio"
+    },
+    {
+      "category" : "input",
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "id" : "image",
+          "type" : "image"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "file" : null
+      },
+      "summary" : "A photo.",
+      "type" : "image"
+    },
+    {
+      "category" : "input",
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "each" : true,
+          "id" : "photos",
+          "type" : "image"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "files" : [
+
+        ]
+      },
+      "summary" : "Several photos at once, as a list.",
+      "type" : "photos"
+    },
+    {
+      "category" : "input",
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "each" : true,
+          "id" : "files",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "files" : [
+
+        ],
+        "folders" : [
+
+        ]
+      },
+      "summary" : "Files, or every file in some folders, as a list.",
+      "type" : "files"
+    },
+    {
+      "category" : "input",
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "each" : true,
+          "id" : "files",
+          "type" : "any"
+        },
+        {
+          "each" : true,
+          "id" : "photos",
+          "type" : "image"
+        },
+        {
+          "each" : true,
+          "id" : "audio",
+          "type" : "audio"
+        },
+        {
+          "each" : true,
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "files" : [
+
+        ],
+        "folder" : ""
+      },
+      "summary" : "The files in a folder, as photos, recordings, texts, and files.",
+      "type" : "watch"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        }
+      ],
+      "model" : "voz",
+      "outputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        },
+        {
+          "each" : true,
+          "id" : "sentences",
+          "type" : "text"
+        },
+        {
+          "id" : "words",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Transcribes speech, with a time on every word.",
+      "type" : "voz"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        },
+        {
+          "id" : "words",
+          "list" : true,
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "model" : "who",
+      "outputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        },
+        {
+          "each" : true,
+          "id" : "turns",
+          "type" : "any"
+        },
+        {
+          "id" : "speakers",
+          "type" : "any"
+        },
+        {
+          "id" : "lines",
+          "type" : "any"
+        },
+        {
+          "each" : true,
+          "id" : "paragraphs",
+          "type" : "text"
+        },
+        {
+          "each" : true,
+          "id" : "speaker",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "names" : ""
+      },
+      "summary" : "Tells the speakers apart. With words from voz, labels each line with who said it.",
+      "type" : "who"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        }
+      ],
+      "model" : "clear",
+      "outputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "loudness" : "podcast"
+      },
+      "summary" : "Takes the noise and echo out of a recording and levels the voice. A video keeps its picture.",
+      "type" : "clear"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        }
+      ],
+      "model" : "ear",
+      "outputs" : [
+        {
+          "id" : "language",
+          "type" : "text"
+        },
+        {
+          "id" : "reliable",
+          "type" : "any"
+        },
+        {
+          "id" : "candidates",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Names the language spoken in a recording.",
+      "type" : "ear"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "model" : "tongue",
+      "outputs" : [
+        {
+          "id" : "language",
+          "type" : "text"
+        },
+        {
+          "id" : "reliable",
+          "type" : "any"
+        },
+        {
+          "id" : "candidates",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Names the language of a short text.",
+      "type" : "tongue"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "model" : "redact",
+      "outputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        },
+        {
+          "id" : "found",
+          "type" : "any"
+        },
+        {
+          "id" : "count",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "confidence" : 0.6
+      },
+      "summary" : "Replaces personal data in a text with placeholders. The same data gets the same placeholder.",
+      "type" : "redact"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "model" : "gist",
+      "outputs" : [
+        {
+          "id" : "top",
+          "type" : "text"
+        },
+        {
+          "id" : "topics",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "limit" : 3
+      },
+      "summary" : "Tags what a text is about, from 36 topics.",
+      "type" : "gist"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "model" : "emo",
+      "outputs" : [
+        {
+          "id" : "emoji",
+          "type" : "text"
+        },
+        {
+          "id" : "list",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "limit" : 3
+      },
+      "summary" : "Suggests the emoji that fit a text.",
+      "type" : "emo"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "model" : "toxic",
+      "outputs" : [
+        {
+          "id" : "toxic",
+          "type" : "any"
+        },
+        {
+          "id" : "flags",
+          "type" : "any"
+        },
+        {
+          "id" : "targets",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Flags hate, abuse, and threats in a text, and the group a hateful text targets.",
+      "type" : "toxic"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        }
+      ],
+      "model" : "uhm",
+      "outputs" : [
+        {
+          "each" : true,
+          "id" : "fillers",
+          "type" : "any"
+        },
+        {
+          "id" : "count",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Finds the uh, um, and hmm in a recording, with times.",
+      "type" : "uhm"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "words",
+          "list" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "turns",
+          "list" : true,
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "srt",
+          "type" : "text"
+        },
+        {
+          "id" : "vtt",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Writes captions as SRT and WebVTT from words with times. With turns from who, names each speaker.",
+      "type" : "captions"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        },
+        {
+          "id" : "words",
+          "list" : true,
+          "type" : "any"
+        }
+      ],
+      "model" : "clips",
+      "outputs" : [
+        {
+          "id" : "files",
+          "type" : "any"
+        },
+        {
+          "each" : true,
+          "id" : "clips",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "align" : "center",
+        "captions" : "off",
+        "color" : "white",
+        "count" : null,
+        "font" : null,
+        "lines" : null,
+        "position" : "bottom",
+        "quality" : "high",
+        "size" : null,
+        "style" : "shadow",
+        "weight" : "bold",
+        "words" : null
+      },
+      "summary" : "Cuts the moments worth sharing out of a recording, with captions burned in or written beside each clip.",
+      "type" : "clips"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        },
+        {
+          "id" : "words",
+          "list" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "language",
+          "optional" : true,
+          "type" : "text"
+        }
+      ],
+      "model" : "align",
+      "outputs" : [
+        {
+          "id" : "words",
+          "type" : "any"
+        },
+        {
+          "id" : "refined",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "language" : "en"
+      },
+      "summary" : "Moves the word times from voz onto the audio, so captions and cuts land on the word.",
+      "type" : "align"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "audio",
+          "type" : "audio"
+        }
+      ],
+      "model" : "groove",
+      "outputs" : [
+        {
+          "id" : "tempo",
+          "type" : "any"
+        },
+        {
+          "id" : "beatsPerBar",
+          "type" : "any"
+        },
+        {
+          "each" : true,
+          "id" : "sections",
+          "type" : "any"
+        },
+        {
+          "id" : "beats",
+          "type" : "any"
+        },
+        {
+          "id" : "hits",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Finds the tempo, beats, drum hits, and sections of a song.",
+      "type" : "groove"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "model" : "title",
+      "outputs" : [
+        {
+          "id" : "title",
+          "type" : "text"
+        },
+        {
+          "id" : "description",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Writes a short title and a one- or two-sentence description for a text.",
+      "type" : "title"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "image",
+          "type" : "image"
+        }
+      ],
+      "model" : "eye",
+      "outputs" : [
+        {
+          "id" : "subject",
+          "type" : "any"
+        },
+        {
+          "id" : "scenes",
+          "type" : "any"
+        },
+        {
+          "id" : "type",
+          "type" : "any"
+        },
+        {
+          "id" : "animal",
+          "type" : "any"
+        },
+        {
+          "id" : "people",
+          "type" : "any"
+        },
+        {
+          "id" : "pets",
+          "type" : "any"
+        },
+        {
+          "id" : "keeper",
+          "type" : "any"
+        },
+        {
+          "id" : "reason",
+          "type" : "any"
+        },
+        {
+          "id" : "aesthetic",
+          "type" : "any"
+        },
+        {
+          "id" : "cover",
+          "type" : "any"
+        },
+        {
+          "id" : "sharp",
+          "type" : "any"
+        },
+        {
+          "id" : "blur",
+          "type" : "any"
+        },
+        {
+          "id" : "sensitive",
+          "type" : "any"
+        },
+        {
+          "id" : "faces",
+          "type" : "any"
+        },
+        {
+          "id" : "smile",
+          "type" : "any"
+        },
+        {
+          "id" : "eyesOpen",
+          "type" : "any"
+        },
+        {
+          "id" : "looking",
+          "type" : "any"
+        },
+        {
+          "id" : "expression",
+          "type" : "any"
+        },
+        {
+          "id" : "shot",
+          "type" : "any"
+        },
+        {
+          "id" : "crop",
+          "type" : "any"
+        },
+        {
+          "id" : "detail",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "fields" : null
+      },
+      "summary" : "Reads a photo: what it shows, its kind, its quality, its faces, and its framing.",
+      "type" : "eye"
+    },
+    {
+      "category" : "model",
+      "inputs" : [
+        {
+          "id" : "image",
+          "type" : "image"
+        }
+      ],
+      "model" : "moderator",
+      "outputs" : [
+        {
+          "id" : "safe",
+          "type" : "any"
+        },
+        {
+          "id" : "score",
+          "type" : "any"
+        },
+        {
+          "id" : "image",
+          "type" : "image"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "threshold" : 0.5
+      },
+      "summary" : "Checks whether a photo is safe to show: no nudity or sexual activity.",
+      "type" : "moderator"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "photos",
+          "list" : true,
+          "type" : "image"
+        }
+      ],
+      "model" : "eye",
+      "outputs" : [
+        {
+          "each" : true,
+          "id" : "keep",
+          "type" : "image"
+        },
+        {
+          "each" : true,
+          "id" : "others",
+          "type" : "image"
+        },
+        {
+          "id" : "groups",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Finds near-duplicate photos, and splits the photos to keep from the rest.",
+      "type" : "duplicates"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "image",
+          "type" : "image"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        },
+        {
+          "each" : true,
+          "id" : "lines",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "fast" : false
+      },
+      "summary" : "Reads the text in a photo, a scan, or a screenshot, with Apple's Vision. macOS only.",
+      "type" : "readtext"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "value",
+          "type" : "any"
+        },
+        {
+          "id" : "test",
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "yes",
+          "type" : "any"
+        },
+        {
+          "id" : "no",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "op" : "equals",
+        "operand" : ""
+      },
+      "summary" : "Sends each value down yes or no, by a check on it or on another value.",
+      "type" : "if"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "a",
+          "optional" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "b",
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "value",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Joins the yes and no of an if back together, item by item.",
+      "type" : "merge"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "items",
+          "list" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "by",
+          "list" : true,
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "result",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "n" : 0,
+        "op" : "firstN"
+      },
+      "summary" : "Sorts, slices, or counts a list. To sort by a score, wire the score into the `by` input.",
+      "type" : "list"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "items",
+          "list" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "scores",
+          "list" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "best",
+          "type" : "any"
+        },
+        {
+          "id" : "score",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Picks the item with the highest score.",
+      "type" : "best"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "a",
+          "optional" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "b",
+          "optional" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "c",
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "template" : "{{a}}"
+      },
+      "summary" : "Fills {{a}}, {{b}}, and {{c}} into a text, with {{date}}, {{time}}, and {{b|lang}} for a language's name.",
+      "type" : "template"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "items",
+          "list" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "text",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "separator" : "newline"
+      },
+      "summary" : "Joins a list into one text, a line, a space, a comma, or a blank line apart.",
+      "type" : "join"
+    },
+    {
+      "category" : "logic",
+      "inputs" : [
+        {
+          "id" : "value",
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "file",
+          "type" : "any"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "to" : ""
+      },
+      "summary" : "Saves a photo as JPEG, PNG, TIFF, or HEIC, audio as M4A, WAV, AIFF, or CAF, text as .txt or .md, and a table as CSV or JSON.",
+      "type" : "convert"
+    },
+    {
+      "category" : "output",
+      "inputs" : [
+        {
+          "id" : "value",
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+
+      ],
+      "runsHere" : true,
+      "settings" : {
+
+      },
+      "summary" : "Prints the value, and puts it in the --json outputs.",
+      "type" : "view"
+    },
+    {
+      "category" : "output",
+      "inputs" : [
+        {
+          "id" : "a",
+          "optional" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "b",
+          "optional" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "c",
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "columns" : ""
+      },
+      "summary" : "Prints lists side by side, a row per item and a column per input.",
+      "type" : "table"
+    },
+    {
+      "category" : "output",
+      "inputs" : [
+        {
+          "id" : "value",
+          "list" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "a",
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "auto" : true,
+        "folder" : "",
+        "name" : "result"
+      },
+      "summary" : "Saves the value as files, beside the first input or in --output-dir, in a subfolder if `folder` names one.",
+      "type" : "folder"
+    },
+    {
+      "category" : "output",
+      "inputs" : [
+        {
+          "id" : "files",
+          "list" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "a",
+          "list" : true,
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+        {
+          "id" : "names",
+          "type" : "text"
+        }
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "folder" : "",
+        "mode" : "copy",
+        "pattern" : "{{date}}-{{n}}"
+      },
+      "summary" : "Renames files from a pattern, as {{date}}-{{n}}, in place or as copies in a folder.",
+      "type" : "rename"
+    },
+    {
+      "category" : "output",
+      "inputs" : [
+        {
+          "id" : "files",
+          "list" : true,
+          "type" : "any"
+        },
+        {
+          "id" : "a",
+          "list" : true,
+          "optional" : true,
+          "type" : "any"
+        }
+      ],
+      "outputs" : [
+
+      ],
+      "runsHere" : true,
+      "settings" : {
+        "folder" : "",
+        "mode" : "copy",
+        "subfolder" : ""
+      },
+      "summary" : "Copies or moves files into a folder, sorted into subfolders by a pattern such as {{a}}.",
+      "type" : "copy"
     }
-   ],
-   "settings": {
-    "items": []
-   },
-   "type": "textlist"
-  },
-  {
-   "inputs": [],
-   "outputs": [
+  ],
+  "flows" : "A flow file chains steps in YAML: `flow: 1`, then `steps`, each with a `type`, an optional `id`, `uses` mapping its inputs to earlier outputs as step.output, and `with` for its settings. `flowSteps` lists the types. `desertant flow run <file> <inputs>` runs a flow, and `desertant docs flows` explains the rest.",
+  "folders" : "A file or image verb takes several paths, or a folder (--recursive walks its folders). The --json result is then an array of the single-file documents, in order. A file that fails is left out and its message goes to stderr. The exit code is 1 after the rest have run.",
+  "globalFlags" : [
     {
-     "id": "audio",
-     "type": "audio"
+      "flag" : "--json",
+      "help" : "Print the result as JSON, for scripts and agents."
+    },
+    {
+      "flag" : "--quiet",
+      "help" : "Print only the result, without headings, notes, or progress."
+    },
+    {
+      "flag" : "--no-color",
+      "help" : "Print without color, even on a terminal."
     }
-   ],
-   "settings": {
-    "file": null
-   },
-   "type": "audio"
-  },
-  {
-   "inputs": [],
-   "outputs": [
+  ],
+  "invocation" : "desertant <verb> <input> [--json]  |  desertant run <id> [<prompt> | --input <text> | --file <path>]  |  desertant serve <llm>  |  desertant bench <llm>",
+  "llms" : [
     {
-     "id": "image",
-     "type": "image"
+      "aliases" : [
+        "qwen4",
+        "qwen4-35b",
+        "qwen4-silver",
+        "qwen4-35b-a3b-silver",
+        "qwen4-35b-a3b-nl4"
+      ],
+      "commands" : [
+        "desertant run qwen4-35b-a3b \"<prompt>\"",
+        "desertant serve qwen4-35b-a3b",
+        "desertant bench qwen4-35b-a3b"
+      ],
+      "edition" : "Desert Ant Silver",
+      "id" : "qwen4-35b-a3b",
+      "localPath" : "/Users/pv/Library/Caches/desert-ant-models/desert-ant-labs/qwen4-35b-a3b/v0.2.1/ant/qwen4-35b-a3b-silver.antk",
+      "name" : "Qwen4 35B-A3B",
+      "ramFit" : "fits",
+      "runnableHere" : true,
+      "summary" : "35B flagship model (3B active per word)."
+    },
+    {
+      "aliases" : [
+        "diffusion-gemma",
+        "diffusiongemma",
+        "diffusion-gemma-26b-a4b",
+        "diffusion-gemma-26b-nl4",
+        "diffusion-gemma-26b-silver",
+        "diffusiongemma-26b",
+        "dg26b"
+      ],
+      "commands" : [
+        "desertant run diffusion-gemma-26b \"<prompt>\"",
+        "desertant serve diffusion-gemma-26b",
+        "desertant bench diffusion-gemma-26b"
+      ],
+      "edition" : "Desert Ant",
+      "id" : "diffusion-gemma-26b",
+      "name" : "DiffusionGemma 26B",
+      "ramFit" : "fits",
+      "runnableHere" : false,
+      "summary" : "26B diffusion model (4B active, parallel decode)."
+    },
+    {
+      "aliases" : [
+        "inkling",
+        "inkling2",
+        "inkling-2",
+        "inkling-2-mini-silver"
+      ],
+      "commands" : [
+        "desertant run inkling-2-mini \"<prompt>\"",
+        "desertant serve inkling-2-mini",
+        "desertant bench inkling-2-mini"
+      ],
+      "edition" : "Desert Ant Silver",
+      "id" : "inkling-2-mini",
+      "localPath" : "/Users/pv/Library/Caches/desert-ant-models/desert-ant-labs/inkling-2-mini/v0.2.1/ant/inkling-2-mini-silver.antk",
+      "name" : "Inkling-2-Mini",
+      "ramFit" : "fits",
+      "runnableHere" : true,
+      "summary" : "22B model built for code and math."
+    },
+    {
+      "aliases" : [
+        "qwen35-9b",
+        "qwen3.5-9b-silver",
+        "qwen35-9b-silver",
+        "qwen3.5-9b-nl4",
+        "qwen35-9b-nl4"
+      ],
+      "commands" : [
+        "desertant run qwen3.5-9b \"<prompt>\"",
+        "desertant serve qwen3.5-9b",
+        "desertant bench qwen3.5-9b"
+      ],
+      "edition" : "Desert Ant",
+      "id" : "qwen3.5-9b",
+      "name" : "Qwen3.5 9B",
+      "ramFit" : "fits",
+      "runnableHere" : false,
+      "summary" : "9B all-purpose model for writing and code."
+    },
+    {
+      "aliases" : [
+        "gemma4-e4b",
+        "gemma4-4b",
+        "gemma-4-e4b-silver",
+        "gemma4-e4b-nl4"
+      ],
+      "commands" : [
+        "desertant run gemma-4-e4b \"<prompt>\"",
+        "desertant serve gemma-4-e4b",
+        "desertant bench gemma-4-e4b"
+      ],
+      "edition" : "Desert Ant",
+      "id" : "gemma-4-e4b",
+      "name" : "Gemma 4 E4B",
+      "ramFit" : "fits",
+      "runnableHere" : false,
+      "summary" : "Compact 4B model for daily local chat."
+    },
+    {
+      "aliases" : [
+        "qwen35-4b",
+        "qwen35",
+        "qwen3.5-4b-silver",
+        "qwen35-4b-silver",
+        "qwen35-4b-nl4",
+        "qwen3.5-4b-nl4"
+      ],
+      "commands" : [
+        "desertant run qwen3.5-4b \"<prompt>\"",
+        "desertant serve qwen3.5-4b",
+        "desertant bench qwen3.5-4b"
+      ],
+      "edition" : "Desert Ant",
+      "id" : "qwen3.5-4b",
+      "name" : "Qwen3.5 4B",
+      "ramFit" : "fits",
+      "runnableHere" : false,
+      "summary" : "Fast 4B model for quick answers and code."
+    },
+    {
+      "aliases" : [
+        "ministral",
+        "ministral3",
+        "ministral3-3b",
+        "ministral-3-3b-silver",
+        "ministral3-3b-nl4"
+      ],
+      "commands" : [
+        "desertant run ministral-3-3b \"<prompt>\"",
+        "desertant serve ministral-3-3b",
+        "desertant bench ministral-3-3b"
+      ],
+      "edition" : "Desert Ant",
+      "id" : "ministral-3-3b",
+      "name" : "Ministral 3 3B",
+      "ramFit" : "fits",
+      "runnableHere" : false,
+      "summary" : "Fast 3B model for low-latency text tasks."
+    },
+    {
+      "aliases" : [
+        "gemma4-e2b",
+        "gemma4-2b",
+        "gemma4",
+        "gemma-4-e2b-silver",
+        "gemma4-e2b-nl4"
+      ],
+      "commands" : [
+        "desertant run gemma-4-e2b \"<prompt>\"",
+        "desertant serve gemma-4-e2b",
+        "desertant bench gemma-4-e2b"
+      ],
+      "edition" : "Desert Ant",
+      "id" : "gemma-4-e2b",
+      "name" : "Gemma 4 E2B",
+      "ramFit" : "fits",
+      "runnableHere" : false,
+      "summary" : "Smallest edge model for instant replies."
     }
-   ],
-   "settings": {
-    "file": null
-   },
-   "type": "image"
-  },
-  {
-   "inputs": [],
-   "outputs": [
+  ],
+  "models" : [
     {
-     "each": true,
-     "id": "photos",
-     "type": "image"
+      "accepts" : [
+
+      ],
+      "id" : "align",
+      "options" : [
+
+      ],
+      "runnableHere" : false,
+      "summary" : "Word-timestamp refinement for any transcript, on device.",
+      "verb" : "align"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "emits" : "file",
+      "id" : "clear",
+      "input" : "file",
+      "options" : [
+        {
+          "help" : "Where to write the result. By default, Clear adds _clear to the input's name.",
+          "name" : "output"
+        },
+        {
+          "help" : "Replace an existing file instead of writing name-2.ext.",
+          "name" : "force"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device speech enhancement: denoise, dereverb, and loudness-normalize.",
+      "verb" : "clear"
+    },
+    {
+      "accepts" : [
+        {
+          "kind" : "transcript",
+          "option" : "transcript"
+        }
+      ],
+      "emits" : "clips",
+      "id" : "clips",
+      "input" : "file",
+      "options" : [
+        {
+          "help" : "How many clips to look for. By default, Clips sizes the search to the recording.",
+          "name" : "count"
+        },
+        {
+          "help" : "Where the clip files go. By default, they go beside the input.",
+          "name" : "output-dir"
+        },
+        {
+          "help" : "An .srt, .vtt, or .json transcript to use instead of transcribing. Pass - to read it from stdin.",
+          "name" : "transcript"
+        },
+        {
+          "help" : "Report the moments as timestamps without writing files.",
+          "name" : "select-only"
+        },
+        {
+          "help" : "Replace existing clip files instead of writing name-2.ext.",
+          "name" : "force"
+        },
+        {
+          "help" : "burn draws captions into each clip, srt writes <clip>.srt beside each clip, and off writes none. Default off.",
+          "name" : "captions"
+        },
+        {
+          "help" : "Where burned captions go: bottom, center, or top. Default bottom.",
+          "name" : "caption-position"
+        },
+        {
+          "help" : "How burned caption lines align: left, center, or right. Default center.",
+          "name" : "caption-align"
+        },
+        {
+          "help" : "A font family, or a .ttf or .otf file. Default Inclusive Sans, which comes with desertant.",
+          "name" : "caption-font"
+        },
+        {
+          "help" : "The text's height as a share of the frame's height, such as 0.06. Default 7% of the frame's short side.",
+          "name" : "caption-size"
+        },
+        {
+          "help" : "The text's weight: regular, medium, semibold, bold, black, or 100 to 900. Default bold.",
+          "name" : "caption-weight"
+        },
+        {
+          "help" : "The text's color: a name such as white or yellow, or a hex color such as #ffcc00. Default white.",
+          "name" : "caption-color"
+        },
+        {
+          "help" : "Caption lines on screen at once, 1 or 2. Default 1 on a vertical clip and 2 on a square or wide clip.",
+          "name" : "caption-lines"
+        },
+        {
+          "help" : "The most words in one caption. Default 5 on a vertical clip, and as many as fit the line on a square or wide clip.",
+          "name" : "caption-words"
+        },
+        {
+          "help" : "How the text stands out from the picture: shadow, outline, or box. Default shadow, a soft shadow.",
+          "name" : "caption-style"
+        },
+        {
+          "help" : "The video quality of a clip with burned captions: high, medium, or low. Default high. Every level keeps the source's size and frame rate.",
+          "name" : "quality"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "Short clips and highlights from talking video and audio: podcasts, interviews, meetings. On-device.",
+      "verb" : "clips"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "ear",
+      "input" : "file",
+      "options" : [
+        {
+          "help" : "How many candidate languages to show. Default 3.",
+          "name" : "top"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device spoken language identification across 102 languages.",
+      "verb" : "ear"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "emo",
+      "input" : "text",
+      "options" : [
+        {
+          "help" : "How many emoji to suggest. Default 3.",
+          "name" : "limit"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "Multilingual on-device emoji suggestion.",
+      "verb" : "emo"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "eye",
+      "input" : "visual",
+      "options" : [
+        {
+          "help" : "Keep only the photos with all of these tags, comma-separated, such as \"dog,beach\". On a video, list the moments with them.",
+          "name" : "has"
+        },
+        {
+          "help" : "Leave out the photos with any of these tags, such as \"blurry,screenshot\".",
+          "name" : "not"
+        },
+        {
+          "help" : "Count a tag only at confidence 0.9 instead of 0.5. Use it before moving or deleting files.",
+          "name" : "strict"
+        },
+        {
+          "help" : "Group near-duplicate photos, the photo to keep first in each group.",
+          "name" : "duplicates"
+        },
+        {
+          "help" : "Pick the photo to keep from the set: eyes open first, then the best faces, then the keeper score.",
+          "name" : "best"
+        },
+        {
+          "help" : "Rank the photos by how alike they are to this photo.",
+          "name" : "similar-to"
+        },
+        {
+          "help" : "Rank the photos by aesthetic, keeper, cover, sharpness, or a tag's confidence.",
+          "name" : "sort"
+        },
+        {
+          "help" : "With --sort or --similar-to, how many photos to list.",
+          "name" : "limit"
+        },
+        {
+          "help" : "Also write the best crop at this aspect ratio, such as 1:1, 16:9, or 4:5. On a video, Eye crops the thumbnail.",
+          "name" : "crop"
+        },
+        {
+          "help" : "On a video, also write the frame that makes the best thumbnail, as <input>_thumbnail.jpg.",
+          "name" : "thumbnail"
+        },
+        {
+          "help" : "On a video, the seconds between the frames Eye analyzes. Default 1, at most 100 frames.",
+          "name" : "every"
+        },
+        {
+          "help" : "Where crops and thumbnails go. By default, they go beside the input.",
+          "name" : "output-dir"
+        },
+        {
+          "help" : "Replace an existing file instead of writing name-2.ext.",
+          "name" : "force"
+        },
+        {
+          "help" : "What Eye computes, comma-separated: photo, layout, faces, or sharpness. Default all four. Fewer parts run faster.",
+          "name" : "parts"
+        },
+        {
+          "help" : "The most faces to analyze per photo, most confident first. Default 20.",
+          "name" : "max-faces"
+        },
+        {
+          "help" : "How many tags to print per photo. Default 8. The JSON has every tag above the cutoff.",
+          "name" : "tags"
+        },
+        {
+          "help" : "Put every tag's confidence in the JSON, also those below the cutoff.",
+          "name" : "all-tags"
+        },
+        {
+          "help" : "Put the 512-number embedding in the JSON, to compare photos later.",
+          "name" : "embedding"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device photo understanding: scenes, quality, faces, people, pets, crops and sharpness.",
+      "verb" : "eye"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "face",
+      "input" : "image",
+      "options" : [
+        {
+          "help" : "Group the photos into people, each with the photos they are in.",
+          "name" : "people"
+        },
+        {
+          "help" : "List the photos of the person in this photo, most alike first.",
+          "name" : "find"
+        },
+        {
+          "help" : "With --find, count a match at 1 false match in 10,000 instead of 1 in 1,000.",
+          "name" : "strict"
+        },
+        {
+          "help" : "Leave out faces the detector scores below this, from 0 to 1. Default 0.35.",
+          "name" : "min-confidence"
+        },
+        {
+          "help" : "The most faces to find per photo, most confident first. Default 20.",
+          "name" : "max-faces"
+        },
+        {
+          "help" : "Put each face's 128-number faceprint in the JSON, to compare faces later.",
+          "name" : "faceprints"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device face matching across a photo library or through a video.",
+      "verb" : "face"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "gist",
+      "input" : "text",
+      "options" : [
+        {
+          "help" : "How many topics to list. Default 3.",
+          "name" : "top"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "Multilingual on-device content topic tagging across a 36-topic taxonomy.",
+      "verb" : "gist"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "groove",
+      "input" : "file",
+      "options" : [
+        {
+          "help" : "The tempo in BPM, if you know it. Groove halves or doubles the beats it finds to match.",
+          "name" : "tempo"
+        },
+        {
+          "help" : "Beats in a bar, from 2 to 16, if you know it. By default, Groove picks 3 or 4.",
+          "name" : "beats-per-bar"
+        },
+        {
+          "help" : "Energy values per second in the JSON, from 1 to 50. Default 1.",
+          "name" : "energy-rate"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device music analysis: beats, bars, tempo, drum hits, sections and energy.",
+      "verb" : "groove"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "moderator",
+      "input" : "image",
+      "options" : [
+        {
+          "help" : "Flag an image when its score reaches this value, from 0 to 1. Default 0.5.",
+          "name" : "threshold"
+        },
+        {
+          "help" : "standard, or allow-topless to allow a bare chest. Default standard.",
+          "name" : "policy"
+        },
+        {
+          "help" : "How many crops Moderator scores: fast, balanced, or accurate. Default accurate.",
+          "name" : "quality"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device NSFW image detection, trained only on licensed and synthetic data.",
+      "verb" : "moderator"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "redact",
+      "input" : "text",
+      "options" : [
+        {
+          "help" : "Redact only what scores above this confidence, from 0 to 1. Default 0.6.",
+          "name" : "min-confidence"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "Multilingual on-device PII detection and redaction.",
+      "verb" : "redact"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "shapes",
+      "options" : [
+
+      ],
+      "runnableHere" : false,
+      "summary" : "On-device shape recognition for pen, touch and mouse input.",
+      "verb" : "shapes"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "title",
+      "input" : "text",
+      "options" : [
+
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device titles and descriptions: a short factual title and a one- to two-sentence description for any passage of text.",
+      "verb" : "title"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "tongue",
+      "input" : "text",
+      "options" : [
+        {
+          "help" : "How many candidate languages to show. Default 3.",
+          "name" : "top"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device language identification for short text across 84 languages.",
+      "verb" : "tongue"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "id" : "toxic",
+      "input" : "text",
+      "options" : [
+
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device hate-speech triage in 35 languages.",
+      "verb" : "toxic"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "emits" : "spans",
+      "id" : "uhm",
+      "input" : "file",
+      "options" : [
+
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device filler-word detection: frame-precise \"uh\"/\"um\"/\"hmm\" spans.",
+      "verb" : "uhm"
+    },
+    {
+      "accepts" : [
+
+      ],
+      "emits" : "transcript",
+      "id" : "voz",
+      "input" : "file",
+      "options" : [
+        {
+          "help" : "Print a time before each sentence.",
+          "name" : "timestamps"
+        },
+        {
+          "help" : "Also write captions as <input>.srt beside the input.",
+          "name" : "srt"
+        },
+        {
+          "help" : "Also write captions as <input>.vtt beside the input.",
+          "name" : "vtt"
+        },
+        {
+          "help" : "Also write the transcript as <input>.txt beside the input.",
+          "name" : "txt"
+        },
+        {
+          "help" : "Write one file at this path. Its extension sets the format: srt, vtt, txt, or json.",
+          "name" : "output"
+        },
+        {
+          "help" : "The format to print: text, srt, vtt, txt, or json. Default text.",
+          "name" : "format"
+        },
+        {
+          "help" : "Replace an existing file instead of writing name-2.ext.",
+          "name" : "force"
+        },
+        {
+          "help" : "Label each line with its speaker, using Who. Captions and the transcript show the names.",
+          "name" : "speakers"
+        },
+        {
+          "help" : "With --speakers, names in the order the speakers first speak, such as \"Anna,Ben\".",
+          "name" : "names"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device speech recognition: transcripts with word-level timestamps, 25 languages.",
+      "verb" : "voz"
+    },
+    {
+      "accepts" : [
+        {
+          "kind" : "transcript",
+          "option" : "transcript"
+        }
+      ],
+      "emits" : "speakers",
+      "id" : "who",
+      "input" : "file",
+      "options" : [
+        {
+          "help" : "Names for the speakers in the order they first speak, such as \"Anna,Ben\".",
+          "name" : "names"
+        },
+        {
+          "help" : "Leave out a voice that takes up less than this share of the recording, from 0 to 1, such as a laugh or a jingle. Default 0.",
+          "name" : "min-share"
+        },
+        {
+          "help" : "Join a speaker's turns across pauses up to this many seconds. Default 1.",
+          "name" : "join"
+        },
+        {
+          "help" : "A transcript to label line by line: the --json of voz, or an .srt or .vtt file. Pass - to read it from stdin.",
+          "name" : "transcript"
+        },
+        {
+          "help" : "The format to print: text, json, rttm, and with a transcript, srt, vtt, or txt. Default text.",
+          "name" : "format"
+        },
+        {
+          "help" : "Write one file at this path. Its extension sets the format: rttm, json, and with a transcript, srt, vtt, or txt.",
+          "name" : "output"
+        },
+        {
+          "help" : "Replace an existing file instead of writing name-2.ext.",
+          "name" : "force"
+        }
+      ],
+      "runnableHere" : true,
+      "summary" : "On-device speaker labeling: per-person turns with timestamps.",
+      "verb" : "who"
     }
-   ],
-   "settings": {
-    "files": []
-   },
-   "type": "photos"
-  },
-  {
-   "inputs": [],
-   "outputs": [
-    {
-     "each": true,
-     "id": "files",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "files": [],
-    "folders": []
-   },
-   "type": "files"
-  },
-  {
-   "inputs": [],
-   "outputs": [
-    {
-     "each": true,
-     "id": "files",
-     "type": "any"
-    },
-    {
-     "each": true,
-     "id": "photos",
-     "type": "image"
-    },
-    {
-     "each": true,
-     "id": "audio",
-     "type": "audio"
-    },
-    {
-     "each": true,
-     "id": "text",
-     "type": "text"
-    }
-   ],
-   "settings": {
-    "files": [],
-    "folder": ""
-   },
-   "type": "watch"
-  },
-  {
-   "inputs": [
-    {
-     "id": "audio",
-     "type": "audio"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "text",
-     "type": "text"
-    },
-    {
-     "each": true,
-     "id": "sentences",
-     "type": "text"
-    },
-    {
-     "id": "words",
-     "type": "any"
-    }
-   ],
-   "settings": {},
-   "type": "voz"
-  },
-  {
-   "inputs": [
-    {
-     "id": "audio",
-     "type": "audio"
-    },
-    {
-     "id": "words",
-     "list": true,
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "text",
-     "type": "text"
-    },
-    {
-     "each": true,
-     "id": "turns",
-     "type": "any"
-    },
-    {
-     "id": "speakers",
-     "type": "any"
-    },
-    {
-     "id": "lines",
-     "type": "any"
-    },
-    {
-     "each": true,
-     "id": "paragraphs",
-     "type": "text"
-    },
-    {
-     "each": true,
-     "id": "speaker",
-     "type": "text"
-    }
-   ],
-   "settings": {
-    "names": ""
-   },
-   "type": "who"
-  },
-  {
-   "inputs": [
-    {
-     "id": "audio",
-     "type": "audio"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "audio",
-     "type": "audio"
-    }
-   ],
-   "settings": {
-    "loudness": "podcast"
-   },
-   "type": "clear"
-  },
-  {
-   "inputs": [
-    {
-     "id": "audio",
-     "type": "audio"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "language",
-     "type": "text"
-    },
-    {
-     "id": "reliable",
-     "type": "any"
-    },
-    {
-     "id": "candidates",
-     "type": "any"
-    }
-   ],
-   "settings": {},
-   "type": "ear"
-  },
-  {
-   "inputs": [
-    {
-     "id": "text",
-     "type": "text"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "language",
-     "type": "text"
-    },
-    {
-     "id": "reliable",
-     "type": "any"
-    },
-    {
-     "id": "candidates",
-     "type": "any"
-    }
-   ],
-   "settings": {},
-   "type": "tongue"
-  },
-  {
-   "inputs": [
-    {
-     "id": "text",
-     "type": "text"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "text",
-     "type": "text"
-    },
-    {
-     "id": "found",
-     "type": "any"
-    },
-    {
-     "id": "count",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "confidence": 0.6
-   },
-   "type": "redact"
-  },
-  {
-   "inputs": [
-    {
-     "id": "text",
-     "type": "text"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "top",
-     "type": "text"
-    },
-    {
-     "id": "topics",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "limit": 3
-   },
-   "type": "gist"
-  },
-  {
-   "inputs": [
-    {
-     "id": "text",
-     "type": "text"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "emoji",
-     "type": "text"
-    },
-    {
-     "id": "list",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "limit": 3
-   },
-   "type": "emo"
-  },
-  {
-   "inputs": [
-    {
-     "id": "audio",
-     "type": "audio"
-    }
-   ],
-   "outputs": [
-    {
-     "each": true,
-     "id": "fillers",
-     "type": "any"
-    },
-    {
-     "id": "count",
-     "type": "any"
-    }
-   ],
-   "settings": {},
-   "type": "uhm"
-  },
-  {
-   "inputs": [
-    {
-     "id": "words",
-     "list": true,
-     "type": "any"
-    },
-    {
-     "id": "turns",
-     "list": true,
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "srt",
-     "type": "text"
-    },
-    {
-     "id": "vtt",
-     "type": "text"
-    }
-   ],
-   "settings": {},
-   "type": "captions"
-  },
-  {
-   "inputs": [
-    {
-     "id": "audio",
-     "type": "audio"
-    },
-    {
-     "id": "words",
-     "list": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "files",
-     "type": "any"
-    },
-    {
-     "each": true,
-     "id": "clips",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "align": "center",
-    "captions": "off",
-    "color": "white",
-    "count": null,
-    "font": null,
-    "lines": null,
-    "position": "bottom",
-    "quality": "high",
-    "size": null,
-    "style": "shadow",
-    "weight": "bold",
-    "words": null
-   },
-   "type": "clips"
-  },
-  {
-   "inputs": [
-    {
-     "id": "image",
-     "type": "image"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "subject",
-     "type": "any"
-    },
-    {
-     "id": "scenes",
-     "type": "any"
-    },
-    {
-     "id": "type",
-     "type": "any"
-    },
-    {
-     "id": "animal",
-     "type": "any"
-    },
-    {
-     "id": "people",
-     "type": "any"
-    },
-    {
-     "id": "pets",
-     "type": "any"
-    },
-    {
-     "id": "keeper",
-     "type": "any"
-    },
-    {
-     "id": "reason",
-     "type": "any"
-    },
-    {
-     "id": "aesthetic",
-     "type": "any"
-    },
-    {
-     "id": "cover",
-     "type": "any"
-    },
-    {
-     "id": "sharp",
-     "type": "any"
-    },
-    {
-     "id": "blur",
-     "type": "any"
-    },
-    {
-     "id": "sensitive",
-     "type": "any"
-    },
-    {
-     "id": "faces",
-     "type": "any"
-    },
-    {
-     "id": "smile",
-     "type": "any"
-    },
-    {
-     "id": "eyesOpen",
-     "type": "any"
-    },
-    {
-     "id": "looking",
-     "type": "any"
-    },
-    {
-     "id": "expression",
-     "type": "any"
-    },
-    {
-     "id": "shot",
-     "type": "any"
-    },
-    {
-     "id": "crop",
-     "type": "any"
-    },
-    {
-     "id": "detail",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "fields": null
-   },
-   "type": "eye"
-  },
-  {
-   "inputs": [
-    {
-     "id": "image",
-     "type": "image"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "safe",
-     "type": "any"
-    },
-    {
-     "id": "score",
-     "type": "any"
-    },
-    {
-     "id": "image",
-     "type": "image"
-    }
-   ],
-   "settings": {
-    "threshold": 0.5
-   },
-   "type": "moderator"
-  },
-  {
-   "inputs": [
-    {
-     "id": "photos",
-     "list": true,
-     "type": "image"
-    }
-   ],
-   "outputs": [
-    {
-     "each": true,
-     "id": "keep",
-     "type": "image"
-    },
-    {
-     "each": true,
-     "id": "others",
-     "type": "image"
-    },
-    {
-     "id": "groups",
-     "type": "any"
-    }
-   ],
-   "settings": {},
-   "type": "duplicates"
-  },
-  {
-   "inputs": [
-    {
-     "id": "image",
-     "type": "image"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "text",
-     "type": "text"
-    },
-    {
-     "each": true,
-     "id": "lines",
-     "type": "text"
-    }
-   ],
-   "settings": {
-    "fast": false
-   },
-   "type": "readtext"
-  },
-  {
-   "inputs": [
-    {
-     "id": "value",
-     "type": "any"
-    },
-    {
-     "id": "test",
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "yes",
-     "type": "any"
-    },
-    {
-     "id": "no",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "op": "equals",
-    "operand": ""
-   },
-   "type": "if"
-  },
-  {
-   "inputs": [
-    {
-     "id": "a",
-     "optional": true,
-     "type": "any"
-    },
-    {
-     "id": "b",
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "value",
-     "type": "any"
-    }
-   ],
-   "settings": {},
-   "type": "merge"
-  },
-  {
-   "inputs": [
-    {
-     "id": "items",
-     "list": true,
-     "type": "any"
-    },
-    {
-     "id": "by",
-     "list": true,
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "result",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "n": 0,
-    "op": "firstN"
-   },
-   "type": "list"
-  },
-  {
-   "inputs": [
-    {
-     "id": "items",
-     "list": true,
-     "type": "any"
-    },
-    {
-     "id": "scores",
-     "list": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "best",
-     "type": "any"
-    },
-    {
-     "id": "score",
-     "type": "any"
-    }
-   ],
-   "settings": {},
-   "type": "best"
-  },
-  {
-   "inputs": [
-    {
-     "id": "a",
-     "optional": true,
-     "type": "any"
-    },
-    {
-     "id": "b",
-     "optional": true,
-     "type": "any"
-    },
-    {
-     "id": "c",
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "text",
-     "type": "text"
-    }
-   ],
-   "settings": {
-    "template": "{{a}}"
-   },
-   "type": "template"
-  },
-  {
-   "inputs": [
-    {
-     "id": "items",
-     "list": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "text",
-     "type": "text"
-    }
-   ],
-   "settings": {
-    "separator": "newline"
-   },
-   "type": "join"
-  },
-  {
-   "inputs": [
-    {
-     "id": "value",
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "file",
-     "type": "any"
-    }
-   ],
-   "settings": {
-    "to": ""
-   },
-   "type": "convert"
-  },
-  {
-   "inputs": [
-    {
-     "id": "value",
-     "type": "any"
-    }
-   ],
-   "outputs": [],
-   "settings": {},
-   "type": "view"
-  },
-  {
-   "inputs": [
-    {
-     "id": "a",
-     "optional": true,
-     "type": "any"
-    },
-    {
-     "id": "b",
-     "optional": true,
-     "type": "any"
-    },
-    {
-     "id": "c",
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [],
-   "settings": {
-    "columns": ""
-   },
-   "type": "table"
-  },
-  {
-   "inputs": [
-    {
-     "id": "value",
-     "list": true,
-     "type": "any"
-    },
-    {
-     "id": "a",
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [],
-   "settings": {
-    "auto": true,
-    "folder": "",
-    "name": "result"
-   },
-   "type": "folder"
-  },
-  {
-   "inputs": [
-    {
-     "id": "files",
-     "list": true,
-     "type": "any"
-    },
-    {
-     "id": "a",
-     "list": true,
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [
-    {
-     "id": "names",
-     "type": "text"
-    }
-   ],
-   "settings": {
-    "folder": "",
-    "mode": "copy",
-    "pattern": "{{date}}-{{n}}"
-   },
-   "type": "rename"
-  },
-  {
-   "inputs": [
-    {
-     "id": "files",
-     "list": true,
-     "type": "any"
-    },
-    {
-     "id": "a",
-     "list": true,
-     "optional": true,
-     "type": "any"
-    }
-   ],
-   "outputs": [],
-   "settings": {
-    "folder": "",
-    "mode": "copy",
-    "subfolder": ""
-   },
-   "type": "copy"
-  }
- ],
- "tool": "desertant",
- "version": "0.5.0"
+  ],
+  "tool" : "desertant",
+  "version" : "1.0.3"
 }
