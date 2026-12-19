@@ -12,8 +12,7 @@ enum CaptionMode: String, Sendable {
     case off
 }
 
-/// How burned-in captions look, from a Clips step's settings, as the CLI
-/// reads them.
+/// How burned-in captions look, from a Clips step's settings.
 struct CaptionStyle {
     enum Position: String, CaseIterable, Sendable { case bottom, center, top }
     enum Align: String, CaseIterable, Sendable { case left, center, right }
@@ -301,8 +300,8 @@ struct CaptionRenderer {
         self.style = style
     }
 
-    /// The font's Windows ascent and descent per point. libass fills a line
-    /// with them, and so does the CLI, so a caption is the same size in both.
+    /// The font's Windows ascent and descent per point, which libass fills a
+    /// line with, so a caption is the same size as in an .srt player.
     private static func lineMetrics(_ font: CTFont) -> (ascent: Double, descent: Double) {
         guard let os2 = CTFontCopyTable(font, CTFontTableTag(kCTFontTableOS2), []) as Data?, os2.count >= 78 else {
             return (CTFontGetAscent(font), CTFontGetDescent(font))

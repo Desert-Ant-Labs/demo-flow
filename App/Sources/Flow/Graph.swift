@@ -23,7 +23,7 @@ struct Edge: Identifiable, Hashable, Sendable {
 struct FlowMeta: Hashable, Sendable {
     var title = ""
     var description = ""
-    /// One line on what the flow is for, as the CLI lists its templates.
+    /// One line on what the flow is for, as the Library lists it.
     var summary = ""
     /// Set once someone moves a step by hand. Until then the flow lays itself
     /// out again as its cards grow.
