@@ -1,0 +1,23 @@
+flow: 1
+title: Find each person in your photos
+description: Groups the photos by who is in them, so you see every photo of the same person together. Add your own photos to try it.
+summary: "Group photos by the people in them."
+usecase: photos
+featured: true
+steps:
+  - id: in
+    type: photos
+    with:
+      samples:
+        - /samples/people/redhead-selfie-by-mural.jpg
+        - /samples/people/two-women-taking-selfie.jpg
+        - /samples/people/redhead-selfie-graffiti-wall.jpg
+        - /samples/people/woman-bucket-hat-with-phone.jpg
+        - /samples/people/redhead-with-phone-closeup.jpg
+        - /samples/people/two-women-laughing-with-phones.jpg
+        - /samples/people/woman-yellow-jacket-with-phone.jpg
+        - /samples/people/two-women-sharing-phones-laughing.jpg
+  - id: face
+    type: face
+    uses:
+      photos: in.photos

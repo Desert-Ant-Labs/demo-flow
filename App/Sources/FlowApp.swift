@@ -1,4 +1,5 @@
 import AppKit
+import DesertAnt
 import DesertAntUI
 import SwiftUI
 
@@ -39,6 +40,9 @@ struct FlowApp: App {
     @State private var menuBar = !FlowApp.testing
 
     init() {
+        if let key = Bundle.main.object(forInfoDictionaryKey: "DAL_API_KEY") as? String, !key.isEmpty {
+            DesertAnt.configure(apiKey: key)
+        }
         _ = Updates.shared
     }
 

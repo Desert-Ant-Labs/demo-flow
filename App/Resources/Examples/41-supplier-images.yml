@@ -1,0 +1,83 @@
+flow: 1
+title: Check product images from a supplier feed
+description: Checks each image in a product feed before it's published. Moderator flags images for a person to review, and Eye says what each one is, so a screenshot or a document that slipped into the feed goes back to the supplier. Add your own images to try it.
+summary: "Flag product images for review and send back screenshots and documents."
+usecase: platforms
+featured: true
+steps:
+  - id: in
+    type: photos
+    with:
+      samples:
+        - /samples/market/bike-1.jpg
+        - /samples/market/chair-1.jpg
+        - /samples/photos/006.jpg
+        - /samples/market/chair-2.jpg
+        - /samples/photos/003.jpg
+        - /samples/market/chair-3.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
+  - id: moderator
+    type: moderator
+    uses:
+      image: each.item
+  - id: eye
+    type: eye
+    uses:
+      image: each.item
+    with:
+      fields:
+        - type
+  - id: review
+    type: if
+    uses:
+      value: each.item
+      test: moderator.safe
+    with:
+      op: falsy
+  - id: flag
+    type: template
+    uses:
+      a: review.yes
+    with:
+      template: Flag for review
+  - id: notproduct
+    type: if
+    uses:
+      value: review.no
+      test: eye.type
+    with:
+      op: oneOf
+      operand: screenshot, document, photo of screen, receipt
+  - id: ask
+    type: template
+    uses:
+      a: notproduct.yes
+    with:
+      template: Ask the supplier for a product photo
+  - id: publish
+    type: template
+    uses:
+      a: notproduct.no
+    with:
+      template: Publish
+  - id: checked
+    type: merge
+    uses:
+      a: publish.text
+      b: ask.text
+  - id: next
+    type: merge
+    uses:
+      a: flag.text
+      b: checked.value
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: eye.type
+      c: next.value
+    with:
+      columns: Image, What it is, Next step

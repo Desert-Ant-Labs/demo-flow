@@ -2,6 +2,7 @@ flow: 1
 title: "Rank portraits by how good they look"
 description: "Ranks your photos by how good they look and shows the top three."
 summary: "The three best-looking photos."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -17,24 +18,28 @@ steps:
         - /samples/people/woman-in-busy-restaurant.jpg
         - /samples/people/man-bleached-hair-smiling-at-phone.jpg
         - /samples/people/young-man-golden-hour-backlight.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - aesthetic
   - id: table
     type: table
     uses:
-      a: in.photos
+      a: each.item
       b: eye.aesthetic
     with:
       columns: Photo, Looks good
   - id: rank
     type: list
     uses:
-      items: in.photos
+      items: each.item
       by: eye.aesthetic
     with:
       op: desc

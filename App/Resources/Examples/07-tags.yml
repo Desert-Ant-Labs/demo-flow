@@ -2,6 +2,7 @@ flow: 1
 title: Tag photos for search
 description: Eye tags what is in each photo, so you can search for it later. Add your own photos to try it.
 summary: "Search tags for every photo."
+usecase: notes
 steps:
   - id: in
     type: photos
@@ -18,15 +19,19 @@ steps:
         - /samples/photos/004.jpg
         - /samples/photos/005.jpg
         - /samples/photos/006.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - scenes
   - id: gal
     type: gallery
     uses:
-      photos: in.photos
+      photos: each.item
       captions: eye.scenes

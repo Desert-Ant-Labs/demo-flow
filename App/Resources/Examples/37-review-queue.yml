@@ -1,0 +1,43 @@
+flow: 1
+title: Send flagged messages to a person, with the reason
+description: Flags hateful, abusive, and threatening messages in a group chat and lists only those, with what each one does and who it targets, so a moderator can review them. Toxic is a triage aid, so a person makes the call. Paste your own chat to try it.
+summary: "A review queue of flagged messages, with what each does and who it targets."
+usecase: chat
+featured: true
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - Who's bringing the snacks on Friday?
+        - Women like her should never be allowed to vote.
+        - Lol that video of the cat is the best thing I've seen all week
+        - Go back to your own country, nobody wants your kind here.
+        - Shut up, you pathetic loser.
+        - I'll be there at 8, can't wait!
+        - I know where you live and I'm going to hurt you.
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: toxic
+    type: toxic
+    uses:
+      text: each.item
+  - id: if
+    type: if
+    uses:
+      value: each.item
+      test: toxic.toxic
+    with:
+      op: truthy
+  - id: table
+    type: table
+    uses:
+      a: if.yes
+      b: toxic.content
+      c: toxic.targets
+    with:
+      columns: Flagged message, What it does, Who it targets

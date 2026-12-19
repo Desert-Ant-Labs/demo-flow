@@ -1,0 +1,68 @@
+flow: 1
+title: Anonymize employee feedback before HR reads it
+description: Masks the names and contact details in survey answers, tags each answer with a topic, and flags hateful or abusive answers for a person to check, before anyone at HR reads them. Paste your own answers to try it.
+summary: "Mask names in survey answers, tag each with a topic, and flag abuse."
+usecase: platforms
+featured: true
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - My manager Tom Becker keeps moving deadlines without telling the team. I'm exhausted.
+        - The new hybrid policy works well for me, two days in the office is fine.
+        - Pay hasn't kept up with inflation, and I've started looking at other jobs.
+        - Sarah on the sales team is a useless idiot and everyone knows it.
+        - Ik zou graag meer opleidingsbudget willen, bijvoorbeeld voor een cursus data-analyse.
+        - Onboarding was great. Lisa Moreau made sure I had everything I needed to start work on day one.
+        - Die Kantine ist zu teuer und das Essen ist oft kalt.
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: redact
+    type: redact
+    uses:
+      text: each.item
+  - id: gist
+    type: gist
+    uses:
+      text: each.item
+  - id: toxic
+    type: toxic
+    uses:
+      text: each.item
+  - id: if
+    type: if
+    uses:
+      value: each.item
+      test: toxic.toxic
+    with:
+      op: truthy
+  - id: flag
+    type: template
+    uses:
+      a: if.yes
+    with:
+      template: Flag for review
+  - id: share
+    type: template
+    uses:
+      a: if.no
+    with:
+      template: Share with HR
+  - id: next
+    type: merge
+    uses:
+      a: flag.text
+      b: share.text
+  - id: table
+    type: table
+    uses:
+      a: redact.text
+      b: gist.top
+      c: next.value
+    with:
+      columns: What HR reads, Topic, Next step

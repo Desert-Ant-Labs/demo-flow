@@ -2,6 +2,7 @@ flow: 1
 title: "Pick the happiest group photo"
 description: "Picks the group photo with the biggest smile."
 summary: "The group photo with the biggest smile."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -13,10 +14,14 @@ steps:
         - /samples/people/two-people-reading-book-together.jpg
         - /samples/people/couple-chatting-at-cafe.jpg
         - /samples/people/two-people-with-laptop-glow.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - faces
@@ -24,7 +29,7 @@ steps:
   - id: table
     type: table
     uses:
-      a: in.photos
+      a: each.item
       b: eye.faces
       c: eye.smile
     with:
@@ -32,7 +37,7 @@ steps:
   - id: best
     type: best
     uses:
-      items: in.photos
+      items: each.item
       scores: eye.smile
   - id: show
     type: view

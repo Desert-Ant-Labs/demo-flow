@@ -18,3 +18,4 @@ dist/
 mise.local.toml
 AGENTS.md
 Packages/*/Package.resolved
+Secrets.xcconfig

@@ -179,7 +179,7 @@ actor EyeReadings {
 }
 
 enum ModelSteps {
-    static let all: [StepDef] = [voz, who, clear, uhm, ClipsStep.def, ear, redact, tongue, toxic, gist, emo, shapes, moderator, eye, face, duplicates]
+    static let all: [StepDef] = [voz, align, who, clear, uhm, ClipsStep.def, groove, ear, redact, tongue, toxic, gist, title, emo, shapes, moderator, eye, face, duplicates]
 
     static let voz = StepDef(
         type: "voz", title: "Voz", description: "Speech to text, with word timings",
@@ -195,6 +195,28 @@ enum ModelSteps {
             "text": .text(t.text),
             "sentences": .list(Segment.sentences.split(t.text).map { .text($0) }),
             "words": .list(t.words.map { .record([("text", .text($0.text)), ("start", .number($0.start)), ("end", .number($0.end))]) }),
+        ]
+    }
+
+    static let align = StepDef(
+        type: "align", title: "Align", description: "Tighter word timings, on the audio",
+        category: .model, model: .align,
+        inputs: [Port(id: "audio", type: .audio, label: "Audio"),
+                 Port(id: "words", type: .any, label: "Words with timings", list: true),
+                 Port(id: "language", type: .text, label: "Language", optional: true)],
+        outputs: [Port(id: "words", type: .any, label: "Words with timings"), Port(id: "refined", type: .any, label: "Words retimed")],
+        defaults: ["language": "en"], pick: Pick(defaults: ["words"])
+    ) { run in
+        guard let audio = run.inputs["audio"]?.audio else { throw StepError("No audio") }
+        let words = timedWords(run.inputs["words"])
+        guard !words.isEmpty else { throw StepError("No words with timings") }
+        let wired = run.inputs["language"].asText
+        let language = wired.isEmpty ? run.params["language"]?.string ?? "en" : wired
+        let samples = try Media.resample(audio, to: 16_000)
+        let r = try await run.context.timed { try await ModelHub.align.refine(words, audio: samples, language: language) }
+        return [
+            "words": .list(r.words.map { .record([("text", .text($0.text)), ("start", .number($0.start)), ("end", .number($0.end))]) }),
+            "refined": .number(Double(r.refined)),
         ]
     }
 
@@ -251,6 +273,29 @@ enum ModelSteps {
         let clean = AudioClip(samples: r.samples, sampleRate: r.sampleRate, name: "Clean \(audio.name)")
         let stem = (audio.file?.deletingPathExtension().lastPathComponent ?? audio.name) + "_clear"
         return ["audio": .audio(try await Media.written(clean, stem: stem, picture: audio.file))]
+    }
+
+    static let groove = StepDef(
+        type: "groove", title: "Groove", description: "Tempo, beats, bars, and drum hits of a song",
+        category: .model, model: .groove,
+        inputs: [Port(id: "audio", type: .audio, label: "Song")],
+        outputs: [Port(id: "tempo", type: .any, label: "Tempo, in BPM"), Port(id: "beatsPerBar", type: .any, label: "Beats a bar"),
+                  Port(id: "sections", type: .any, label: "Each section", each: "section"), Port(id: "beats", type: .any, label: "Beats"),
+                  Port(id: "hits", type: .any, label: "Drum hits"), Port(id: "bars", type: .any, label: "Bar starts")],
+        pick: Pick(defaults: ["tempo", "sections"])
+    ) { run in
+        guard let audio = run.inputs["audio"]?.audio else { throw StepError("No audio") }
+        let m = try await run.context.timed { try await ModelHub.groove.analyze(audio.samples, sampleRate: audio.sampleRate) }
+        return [
+            "tempo": .number((m.tempo * 10).rounded() / 10),
+            "beatsPerBar": .number(Double(m.beatsPerBar)),
+            "sections": .list(m.sections.map {
+                .record([("start", .number($0.start)), ("end", .number($0.end)), ("group", .number(Double($0.group))), ("energy", .number($0.energy))])
+            }),
+            "beats": .list(m.beats.map { .record([("time", .number($0.time)), ("bar", .number(Double($0.bar))), ("beat", .number(Double($0.beat)))]) }),
+            "hits": .list(m.hits.map { .record([("time", .number($0.time)), ("kind", .text($0.kind)), ("strength", .number($0.strength))]) }),
+            "bars": .list(m.beats.filter { $0.beat == 1 }.map { .number($0.time) }),
+        ]
     }
 
     private static func language(_ g: LanguageGuess) -> Outputs {
@@ -330,8 +375,9 @@ enum ModelSteps {
         type: "toxic", title: "Toxic", description: "Hateful, abusive, or threatening text",
         category: .model, model: .toxic,
         inputs: [Port(id: "text", type: .text, label: "Text")],
-        outputs: [Port(id: "toxic", type: .any, label: "Is toxic"), Port(id: "score", type: .any, label: "Score"),
-                  Port(id: "content", type: .any, label: "What it does"), Port(id: "targets", type: .any, label: "Who it targets"),
+        outputs: [Port(id: "toxic", type: .any, label: "Is toxic"), Port(id: "flags", type: .any, label: "Flags"),
+                  Port(id: "targets", type: .any, label: "Who it targets"), Port(id: "score", type: .any, label: "Score"),
+                  Port(id: "content", type: .any, label: "What it does"),
                   Port(id: "text", type: .text, label: "Text")],
         pick: Pick(defaults: ["toxic", "content"])
     ) { run in
@@ -339,7 +385,8 @@ enum ModelSteps {
         let t = try await run.context.timed { try await ModelHub.toxic.analyze(text) }
         return [
             "toxic": .bool(t.isToxic), "score": .number(t.score),
-            "content": .list(t.content.map { .text($0) }), "targets": .list(t.targets.map { .text($0) }),
+            "content": .list(t.content.map { .text($0) }), "flags": .list(t.content.map { .text($0) }),
+            "targets": .list(t.targets.map { .text($0) }),
             "text": .text(text),
         ]
     }
@@ -357,6 +404,18 @@ enum ModelSteps {
             "topics": scoredList(topics.map { ($0.name, $0.score) }, key: "name"),
             "top": .text(topics.first?.name ?? ""),
         ]
+    }
+
+    static let title = StepDef(
+        type: "title", title: "Title", description: "A short title and description for a text",
+        category: .model, model: .title,
+        inputs: [Port(id: "text", type: .text, label: "Text")],
+        outputs: [Port(id: "title", type: .text, label: "Title"), Port(id: "description", type: .text, label: "Description")],
+        pick: Pick(defaults: ["title", "description"])
+    ) { run in
+        let text = run.inputs["text"].asText
+        let card = try await run.context.timed { try await ModelHub.title.describe(text) }
+        return ["title": .text(card.title), "description": .text(card.description)]
     }
 
     static let emo = StepDef(

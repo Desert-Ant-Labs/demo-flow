@@ -12,7 +12,7 @@ private let modelTests = Testing.ConditionTrait.enabled(
 
 @Suite struct FlowFileTests {
     @Test func everyExampleOpensAndRoundTrips() throws {
-        #expect(Example.all.count == 34)
+        #expect(Example.all.count == 56)
         for example in Example.all {
             let graph = try FlowFile.read(example.text)
             #expect(!graph.nodes.isEmpty, "\(example.id) has no steps")
@@ -22,6 +22,22 @@ private let modelTests = Testing.ConditionTrait.enabled(
             #expect(Set(again.edges.map(\.id)) == Set(graph.edges.map(\.id)), "\(example.id) lost wires")
             for n in graph.nodes {
                 #expect(again.node(n.id)?.params == n.params, "\(example.id).\(n.id) changed its settings")
+            }
+        }
+    }
+
+    /// The web app's examples are copied in as they are, so a port it renamed shows up here.
+    @Test(arguments: Example.all.map(\.id))
+    func everyExampleOpensWired(_ id: String) throws {
+        let graph = try FlowFile.read(try #require(Example.all.first { $0.id == id }).text)
+        for edge in graph.edges {
+            #expect(graph.node(edge.source)?.def?.outputs.contains { $0.id == edge.sourceHandle } == true, "\(edge.source).\(edge.sourceHandle)")
+            #expect(graph.node(edge.target)?.def?.inputs.contains { $0.id == edge.targetHandle } == true, "\(edge.target).\(edge.targetHandle)")
+        }
+        for node in graph.nodes {
+            let wired = Set(graph.incoming(node.id).map(\.targetHandle))
+            for port in node.def?.inputs ?? [] where !port.optional {
+                #expect(wired.contains(port.id), "\(node.id).\(port.id) is unwired")
             }
         }
     }
@@ -87,8 +103,7 @@ private let modelTests = Testing.ConditionTrait.enabled(
         let code = try #require(FlowLink.code(in: Self.webLink))
         let graph = try FlowLink.graph(from: code)
         #expect(graph.meta.title == "Triage a support inbox")
-        // The web app's For each step is gone from this one; the rest opens.
-        #expect(graph.nodes.count == 9)
+        #expect(graph.nodes.count == 10)
     }
 
     @Test func roundTripsEveryExample() throws {
@@ -113,6 +128,15 @@ private let modelTests = Testing.ConditionTrait.enabled(
         let out = try await run(InputSteps.text, [:], ["text": "a\nb\n\nc"])
         #expect(out["lines"]?.present.map(\.asText) == ["a", "b", "c"])
         #expect(Engine.spread(InputSteps.text, out)["text"]?.isStream == false)
+    }
+
+    @Test func forEachSplitsTextAndKeepsHoles() async throws {
+        let split = try await run(LogicSteps.forEach, ["items": .text("One. Two.\nThree.")], ["mode": "lines"])
+        #expect(split["item"]?.items.map { $0?.asText } == ["One. Two.", "Three."])
+        let out = try await run(LogicSteps.forEach, ["items": .stream([.text("a"), nil, .text("c")])])
+        #expect(out["item"]?.items.map { $0?.asText } == ["a", nil, "c"])
+        #expect(out["index"]?.items.map { $0?.asNumber } == [1, nil, 3])
+        #expect(out["count"]?.asNumber == 2)
     }
 
     @Test func ifElseKeepsHoles() async throws {
@@ -428,6 +452,34 @@ private let modelTests = Testing.ConditionTrait.enabled(
         #expect(ids.firstIndex(of: "eye")! < ids.firstIndex(of: "if")!)
         #expect(ids.contains("if.if") && ids.contains("if.else"))
         #expect(!ids.contains { $0.hasSuffix(".each") || $0.hasSuffix(".together") })
+    }
+}
+
+@Suite(.serialized, modelTests) struct AlignGrooveTitleTests {
+    @Test func alignMovesVozsWords() async throws {
+        let audio = Value.audio(try await Media.audio(Samples.url("/samples/jfk.wav")))
+        let words = try #require(try await ModelAction.run("voz", ["audio": audio])["words"])
+        let out = try await ModelAction.run("align", ["audio": audio, "words": words])
+        #expect(out["words"]?.present.count == words.present.count)
+        #expect((out["refined"]?.asNumber ?? 0) > 0, "Align moved no words")
+    }
+
+    @Test func grooveHearsTheTempoOfAClickTrack() async throws {
+        let rate = 22_050.0
+        var samples = [Float](repeating: 0, count: Int(rate * 12))
+        for beat in stride(from: 0.0, to: 12, by: 0.5) {
+            let at = Int(beat * rate)
+            for i in 0..<400 where at + i < samples.count { samples[at + i] = sin(Float(i) * 0.3) * exp(-Float(i) / 80) }
+        }
+        let out = try await ModelAction.run("groove", ["audio": .audio(AudioClip(samples: samples, sampleRate: rate, name: "clicks"))])
+        let tempo = try #require(out["tempo"]?.asNumber)
+        #expect(abs(tempo - 120) < 3, "Groove heard \(tempo) BPM")
+    }
+
+    @Test func titleWritesACard() async throws {
+        let text = "We spent the morning moving the studio to the new building. The microphones survived, the coffee machine did not."
+        let out = try await ModelAction.run("title", ["text": .text(text)])
+        #expect(!out["title"].asText.isEmpty && !out["description"].asText.isEmpty)
     }
 }
 

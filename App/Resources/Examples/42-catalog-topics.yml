@@ -1,0 +1,45 @@
+flow: 1
+title: Tag product descriptions by topic and language
+description: Tags each product description from a seller or supplier with its topic and its language, to file it in the catalog or send it for translation. Paste your own descriptions to try it.
+summary: "A topic and a language for every product description."
+usecase: platforms
+featured: true
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - Stainless steel chef's knife, 20cm blade, full tang, dishwasher safe.
+        - Laufschuhe für Damen, atmungsaktives Obermaterial, gedämpfte Sohle, Größe 38 bis 42.
+        - Wireless noise-cancelling headphones with 30 hours of battery and a USB-C charging case.
+        - Huile d'olive vierge extra, première pression à froid, bouteille de 750 ml.
+        - Hard-shell carry-on suitcase, 55cm, with four spinner wheels and a TSA lock.
+        - Yogamat van natuurrubber, antislip, 183 bij 61 cm, inclusief draagriem.
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: gist
+    type: gist
+    uses:
+      text: each.item
+  - id: tongue
+    type: tongue
+    uses:
+      text: each.item
+  - id: language
+    type: template
+    uses:
+      a: tongue.language
+    with:
+      template: "{{a|lang}}"
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: gist.top
+      c: language.text
+    with:
+      columns: Description, Topic, Language

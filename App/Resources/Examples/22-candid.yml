@@ -2,6 +2,7 @@ flow: 1
 title: "Find the candid shots"
 description: "Finds the photos of people who are not posing for the camera."
 summary: "Find the photos nobody posed for."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -17,10 +18,14 @@ steps:
         - /samples/people/redhead-with-phone-closeup.jpg
         - /samples/people/woman-still-in-crosswalk-blur.jpg
         - /samples/people/woman-long-hair-smiling-at-cafe.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - faces
@@ -28,7 +33,7 @@ steps:
   - id: if
     type: if
     uses:
-      value: in.photos
+      value: each.item
       test: eye.looking
     with:
       op: below

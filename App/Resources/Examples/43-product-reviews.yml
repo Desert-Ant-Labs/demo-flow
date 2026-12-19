@@ -1,0 +1,59 @@
+flow: 1
+title: Flag abusive product reviews before they're published
+description: Checks each customer review for hate, abuse, and threats before it's published, in any of 35 languages. Reviews Toxic flags wait for a person to review them, and the rest go live. Paste your own reviews to try it.
+summary: "Flag hateful or abusive product reviews for a person to check."
+usecase: platforms
+featured: true
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - Fits perfectly and the fabric feels great. Ordering a second one.
+        - Arrived two days late, but the seller kept me updated.
+        - The seller is a lying idiot, people like him should be locked up.
+        - Qualité correcte pour le prix, la couleur est un peu plus foncée que sur la photo.
+        - Typisch für diese Leute, man kann denen einfach nicht vertrauen.
+        - Battery died after a week. Returned it.
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: toxic
+    type: toxic
+    uses:
+      text: each.item
+  - id: if
+    type: if
+    uses:
+      value: each.item
+      test: toxic.toxic
+    with:
+      op: truthy
+  - id: review
+    type: template
+    uses:
+      a: if.yes
+    with:
+      template: Flag for review
+  - id: publish
+    type: template
+    uses:
+      a: if.no
+    with:
+      template: Publish
+  - id: next
+    type: merge
+    uses:
+      a: review.text
+      b: publish.text
+  - id: table
+    type: table
+    uses:
+      a: each.item
+      b: toxic.content
+      c: next.value
+    with:
+      columns: Review, What it does, Next step

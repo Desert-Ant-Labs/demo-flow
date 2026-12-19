@@ -2,6 +2,7 @@ flow: 1
 title: "Label close-ups and wide shots"
 description: "Labels how each photo is framed: close-up, medium, or wide."
 summary: "Close-up, medium, or wide for every photo."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -16,15 +17,19 @@ steps:
         - /samples/people/redhead-with-phone-closeup.jpg
         - /samples/people/silhouettes-at-window-table.jpg
         - /samples/people/woman-trenchcoat-blurred-crowd.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - shot
   - id: show
     type: gallery
     uses:
-      photos: in.photos
+      photos: each.item
       captions: eye.shot

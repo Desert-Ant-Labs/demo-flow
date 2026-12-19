@@ -113,6 +113,37 @@ struct Moment: Sendable {
     var duration: Double { ranges.reduce(0) { $0 + $1.duration } }
 }
 
+/// Groove's reading of a song. Times are in seconds.
+struct Music: Sendable {
+    struct Beat: Sendable {
+        let time: Double
+        let bar: Int
+        /// 1 on the first beat of a bar.
+        let beat: Int
+    }
+
+    struct Hit: Sendable {
+        let time: Double
+        /// kick, snare, or hihat.
+        let kind: String
+        let strength: Double
+    }
+
+    struct Section: Sendable {
+        let start: Double
+        let end: Double
+        /// Sections that sound alike share a group.
+        let group: Int
+        let energy: Double
+    }
+
+    let tempo: Double
+    let beatsPerBar: Int
+    let beats: [Beat]
+    let hits: [Hit]
+    let sections: [Section]
+}
+
 struct Moderation: Sendable {
     let score: Double
     let isNSFW: Bool

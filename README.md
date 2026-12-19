@@ -34,6 +34,7 @@ Homebrew 6 asks you to approve a tap when you add it first. Approving it covers 
 - Show Results opens a pane beside the flow with every result at full size: photos as a wall you can filter by label, tables you can sort and copy, scores as a chart, and text set for reading. Export them all as a PDF, as Markdown, or as a folder with each result in its own file.
 - The meeting notes template transcribes a call as it happens and labels who said what. Flow records you from the microphone and everyone else from system audio. Flow saves the notes under the meeting's title from your calendar. Click the floater to read the transcript in a see-through window that you can move anywhere, and to name the voices.
 - Clips cuts the moments worth sharing out of a talk or a podcast, with the captions burned into the picture or saved beside each clip. Uhm lists every uh, um, and hmm with its time.
+- Title writes a short title and a one- or two-sentence description for a transcript or any other text. Align moves the word timings from Voz onto the audio, so captions and cuts land on the word. Groove finds the tempo, beats, drum hits, and sections of a song.
 - Flow opens the flow files of the [desertant CLI](https://github.com/Desert-Ant-Labs/desert-ant-cli), and a flow runs the same in both. Run `da flow new podcast-clips` and open the file it writes in Flow.
 - Copy Link to Flow puts a flow.desertant.com link on the clipboard, with the whole flow in the link. Open Link from Clipboard opens that link in Flow.
 
@@ -75,12 +76,18 @@ Building Flow needs Xcode, and [mise](https://mise.jdx.dev) (`brew install mise`
    mise run run
    ```
 
-Flow opens with the Library: your own flows and 34 templates. Pick a template to open it as a new flow, and change any step from there.
+Flow opens with the Library: your own flows and 56 templates. Pick a template to open it as a new flow, and change any step from there.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/library-dark.png">
   <img src="docs/screenshots/library-light.png" width="880" alt="The Library: templates for photos, audio and meetings, text, and drawings, with the models each one uses">
 </picture>
+
+Flow builds and runs without a Desert Ant API key. A build you ship needs one. Put the key in `Secrets.xcconfig` next to `project.yml`, and git ignores the file:
+
+```text
+DAL_API_KEY = dal_...
+```
 
 The other tasks are `build`, `test`, `xcode` (generate the project and open it), `package` (build the app and wrap it in a disk image), and `clean`.
 

@@ -2,6 +2,8 @@ flow: 1
 title: Clean up a whiteboard sketch
 description: Draw on the whiteboard. Each rough stroke comes back as a clean shape.
 summary: "Rough strokes become clean shapes."
+usecase: notes
+featured: true
 steps:
   - id: in
     type: whiteboard
@@ -130,10 +132,14 @@ steps:
               y: 87.8
             - x: 193.2
               y: 95
+  - id: each
+    type: foreach
+    uses:
+      items: in.strokes
   - id: shapes
     type: shapes
     uses:
-      stroke: in.strokes
+      stroke: each.item
   - id: out
     type: cleanboard
     uses:

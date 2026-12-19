@@ -1,0 +1,57 @@
+flow: 1
+title: Check listing photos before upload
+description: Checks each photo a seller adds before it's uploaded. A photo Moderator flags waits for a person to review it, each photo gets a keep or a reason to retake it, and the photo that works best as the cover leads the listing. Add your own photos to try it.
+summary: "Flag listing photos for review and pick the cover."
+usecase: marketplace
+steps:
+  - id: in
+    type: photos
+    with:
+      samples:
+        - /samples/market/bike-1.jpg
+        - /samples/market/bike-2.jpg
+        - /samples/market/bike-3.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
+  - id: moderator
+    type: moderator
+    uses:
+      image: each.item
+  - id: safe
+    type: if
+    uses:
+      value: moderator.image
+      test: moderator.safe
+    with:
+      op: truthy
+  - id: eye
+    type: eye
+    uses:
+      image: safe.yes
+    with:
+      fields:
+        - subject
+        - reason
+        - cover
+  - id: table
+    type: table
+    uses:
+      a: safe.yes
+      b: eye.reason
+      c: eye.cover
+    with:
+      columns: Photo, Keep or why not, Cover score
+  - id: cover
+    type: list
+    uses:
+      items: safe.yes
+      by: eye.cover
+    with:
+      op: desc
+      n: 1
+  - id: show
+    type: gallery
+    uses:
+      photos: cover.result

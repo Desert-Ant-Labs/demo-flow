@@ -2,6 +2,7 @@ flow: 1
 title: "Read the mood on each face"
 description: "Labels the expression on each face, like happy or neutral."
 summary: "The expression on every face."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -15,15 +16,19 @@ steps:
         - /samples/people/couple-chatting-at-cafe.jpg
         - /samples/people/woman-smiling-at-phone-dark-bg.jpg
         - /samples/people/woman-standing-still-in-crowd.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - expression
   - id: show
     type: gallery
     uses:
-      photos: in.photos
+      photos: each.item
       captions: eye.expression

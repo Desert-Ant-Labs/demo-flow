@@ -1,7 +1,9 @@
 flow: 1
-title: Only show safe photos
-description: Checks a photo before anyone sees it. Safe photos go on; the rest are held back.
-summary: "Hold back unsafe photos."
+title: Flag photos for review before they're shown
+description: Checks a photo before anyone sees it. A photo Moderator flags waits for a person to review it, and the rest go on.
+summary: "Flag photos for a person to review before they're shown."
+usecase: chat
+featured: true
 steps:
   - id: in
     type: image
@@ -27,4 +29,4 @@ steps:
     uses:
       a: if.no
     with:
-      template: Held back for review
+      template: Flagged for review

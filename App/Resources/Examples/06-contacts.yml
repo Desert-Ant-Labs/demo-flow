@@ -2,6 +2,8 @@ flow: 1
 title: Pull the contacts out of a voice memo
 description: Transcribes a voice note and lists the contact details in it. Record your own to try it.
 summary: "The contact details in a voice note, as a table."
+usecase: notes
+featured: true
 steps:
   - id: in
     type: audio

@@ -2,6 +2,7 @@ flow: 1
 title: Find the pet photos and caption them
 description: Finds the photos with an animal in them and adds emoji captions.
 summary: "Find the animal photos and caption them with emoji."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -30,10 +31,14 @@ steps:
         - /samples/photos/021.jpg
         - /samples/photos/022.jpg
         - /samples/photos/023.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - animal
@@ -41,7 +46,7 @@ steps:
   - id: if
     type: if
     uses:
-      value: in.photos
+      value: each.item
       test: eye.animal
     with:
       op: truthy

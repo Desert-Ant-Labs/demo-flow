@@ -3,6 +3,8 @@ title: Triage a support inbox
 description: Takes the personal data out of support tickets, then drafts a reply or sends each
   ticket to the team that speaks its language.
 summary: "Mask personal data, then reply or route each ticket by language."
+usecase: chat
+featured: true
 steps:
   - id: in
     type: textlist
@@ -19,14 +21,20 @@ steps:
         - Hallo, hier ist Jonas Becker. Die App stürzt ab, wenn ich Fotos hochlade.
         - My package never arrived and nobody answers my emails. Order 77120, Mike Reyes,
           mike.reyes@example.com
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
   - id: redact
     type: redact
     uses:
-      text: in.items
+      text: each.item
   - id: tongue
     type: tongue
     uses:
-      text: in.items
+      text: each.item
   - id: if
     type: if
     uses:

@@ -10,7 +10,7 @@ The models are free for most apps, and a commercial license from <licensing@dese
 
 | Package | What Flow uses it for |
 |---|---|
-| [`desert-ant-core`](https://github.com/Desert-Ant-Labs/desert-ant-core) | The fifteen models: Voz, Clear, Ear, Redact, Gist, Emo, Tongue, Toxic, Shapes, Moderator, Eye, Face, Who, Uhm, and Clips |
+| [`desert-ant-core`](https://github.com/Desert-Ant-Labs/desert-ant-core) | The eighteen models: Voz, Align, Clear, Ear, Redact, Gist, Title, Emo, Tongue, Toxic, Shapes, Moderator, Eye, Face, Who, Uhm, Clips, and Groove |
 
 The package includes Tongue's weights. Flow downloads the other models from Hugging Face the first time a flow uses them. The notices for the weights each model was trained from are in [`LICENSES/desert-ant-core-notices.md`](LICENSES/desert-ant-core-notices.md) and on each model's Hugging Face page.
 
@@ -41,9 +41,9 @@ The Clips step burns captions in Inclusive Sans, by the Inclusive Sans Project A
 
 ## Samples
 
-Two sample recordings are in the public domain: a reading of *Ant Ventures* by Blanche Elizabeth Wade from [LibriVox](https://librivox.org/ant-ventures-by-blanche-elizabeth-wade/), and President Kennedy's 1961 inaugural address. Desert Ant Labs made the other recordings, in `App/Resources/Samples/clear`, `voice-memo-2.wav`, and `designing-on-device.wav`.
+Two sample recordings are in the public domain: a reading of *Ant Ventures* by Blanche Elizabeth Wade from [LibriVox](https://librivox.org/ant-ventures-by-blanche-elizabeth-wade/), and President Kennedy's 1961 inaugural address. Desert Ant Labs made the other recordings, in `App/Resources/Samples/clear`, `voice-memo-2.wav`, `listing-bike.wav`, and `designing-on-device.wav`. The song in `funky-pop.mp3` is [Funky Pop](https://freemusicarchive.org/music/holiznacc0/power-pop/funky-pop) by [HoliznaCC0](https://freemusicarchive.org/music/holiznacc0), from the Free Music Archive, in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-The Desert Ant Labs team shot the trip photos, and the photos of people marked Desert Ant Labs below. They're © Desert Ant Labs B.V., all rights reserved, and Flow's MIT license doesn't cover them.
+The Desert Ant Labs team shot the trip photos, the listing photos in `market`, and the photos of people marked Desert Ant Labs below. They're © Desert Ant Labs B.V., all rights reserved, and Flow's MIT license doesn't cover them.
 
 The other photos of people are from Lummi and Dupe, under the [Lummi license](https://www.lummi.ai/license) and the [Dupe license](https://dupephotos.com/license-and-terms). Their creators keep the copyright.
 

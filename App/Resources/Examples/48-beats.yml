@@ -1,0 +1,18 @@
+flow: 1
+title: Find the beats and sections of a song
+description: Finds a song's tempo, its bars, every kick, snare, and hi-hat, and where the music changes, ready to cut video on the beat. Drop in your own song to try it. The sample is Funky Pop by HoliznaCC0, from the Free Music Archive, in the public domain under CC0 1.0.
+summary: "Find a song's tempo, bars, drum hits, and sections."
+usecase: audio
+steps:
+  - id: in
+    type: audio
+    with:
+      sample: /samples/funky-pop.mp3
+  - id: groove
+    type: groove
+    uses:
+      audio: in.audio
+  - id: table
+    type: table
+    uses:
+      a: groove.sections

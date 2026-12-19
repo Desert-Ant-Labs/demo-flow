@@ -2,6 +2,7 @@ flow: 1
 title: "Find the smiling photos"
 description: "Finds the photos where someone is smiling. Add your own photos to try it."
 summary: "Find the photos with a smile."
+usecase: photos
 steps:
   - id: in
     type: photos
@@ -19,21 +20,25 @@ steps:
         - /samples/people/man-bleached-hair-smiling-at-phone.jpg
         - /samples/people/woman-smiling-at-phone-dark-bg.jpg
         - /samples/people/silhouettes-behind-glass.jpg
+  - id: each
+    type: foreach
+    uses:
+      items: in.photos
   - id: eye
     type: eye
     uses:
-      image: in.photos
+      image: each.item
     with:
       fields:
         - smile
   - id: if
     type: if
     uses:
-      value: in.photos
+      value: each.item
       test: eye.smile
     with:
       op: above
-      operand: "0.5"
+      operand: "0.9"
   - id: show
     type: gallery
     uses:

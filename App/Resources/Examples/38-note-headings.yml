@@ -1,0 +1,47 @@
+flow: 1
+title: Tag notes and give each one an emoji
+description: Gives every note a topic tag to sort and search by, and an emoji in front of it. Paste your own notes to try it.
+summary: "A topic tag and an emoji for every note."
+usecase: notes
+featured: true
+steps:
+  - id: in
+    type: textlist
+    with:
+      items:
+        - Renew my passport before the Lisbon trip in March. Check the photo rules and book an appointment at the town hall.
+        - The electricity bill is due on the 15th. Compare the new tariff with last year's and set up the direct debit.
+        - Team meeting notes. Q1 roadmap, hiring two engineers, and moving the launch to April.
+        - Lemon risotto for Sunday dinner. Arborio rice, two lemons, parmesan, and a good stock.
+        - Book a dentist appointment for Leo. His tooth hurts when he eats something cold.
+        - Ideas for Mia's birthday party. A picnic in the park, a chocolate cake, and balloons.
+  - id: each
+    type: foreach
+    uses:
+      items: in.items
+    with:
+      mode: lines
+  - id: emo
+    type: emo
+    uses:
+      text: each.item
+    with:
+      limit: 1
+  - id: gist
+    type: gist
+    uses:
+      text: each.item
+  - id: note
+    type: template
+    uses:
+      a: emo.emoji
+      b: each.item
+    with:
+      template: "{{a}} {{b}}"
+  - id: table
+    type: table
+    uses:
+      a: note.text
+      b: gist.top
+    with:
+      columns: Note, Tag
