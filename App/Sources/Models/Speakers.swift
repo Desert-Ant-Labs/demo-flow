@@ -157,7 +157,7 @@ enum Speakers {
         for sample in samples {
             var time: [Int: Double] = [:]
             for turn in turns { time[turn.speaker, default: 0] += max(0, min(turn.end, sample.end) - max(turn.start, sample.start)) }
-            guard let (voice, shared) = time.max(by: { $0.value < $1.value }), shared >= (sample.end - sample.start) / 2 else { continue }
+            guard let (voice, shared) = time.max(by: older), shared >= (sample.end - sample.start) / 2 else { continue }
             heardAs[voice, default: []].append(sample.speaker)
         }
         var map: [Int: Int] = [:]
@@ -176,15 +176,21 @@ enum Speakers {
         let anchors = turns.filter { settled.contains($0.speaker) }
         guard !anchors.isEmpty else { return turns }
         var map: [Int: Int] = [:]
-        for voice in Set(time.keys).subtracting(settled) {
+        for voice in Set(time.keys).subtracting(settled).sorted() {
             var beside: [Int: Double] = [:]
             for turn in turns where turn.speaker == voice {
                 let nearest = anchors.min { gap(turn, $0) < gap(turn, $1) }!
                 beside[nearest.speaker, default: 0] += turn.end - turn.start
             }
-            map[voice] = beside.max { $0.value < $1.value }!.key
+            map[voice] = beside.max(by: older)!.key
         }
         return turns.map { SpeakerTurn(start: $0.start, end: $0.end, speaker: map[$0.speaker] ?? $0.speaker) }
+    }
+
+    /// Orders by time, and a tie by voice, so a tie goes to the older voice
+    /// whatever order a dictionary lists them in.
+    private static func older(_ a: (key: Int, value: Double), _ b: (key: Int, value: Double)) -> Bool {
+        a.value != b.value ? a.value < b.value : a.key > b.key
     }
 
     private static func gap(_ a: SpeakerTurn, _ b: SpeakerTurn) -> Double {
@@ -197,8 +203,8 @@ enum Speakers {
         guard !previous.isEmpty else { return turns }
         let new = Set(turns.map(\.speaker)), old = Set(previous.map(\.speaker))
         var shared: [(new: Int, old: Int, time: Double)] = []
-        for n in new {
-            for o in old {
+        for n in new.sorted() {
+            for o in old.sorted() {
                 let time = turns.filter { $0.speaker == n }.reduce(0.0) { sum, a in
                     sum + previous.filter { $0.speaker == o }.reduce(0.0) { $0 + max(0, min(a.end, $1.end) - max(a.start, $1.start)) }
                 }
@@ -206,7 +212,7 @@ enum Speakers {
             }
         }
         var map: [Int: Int] = [:], taken = Set<Int>()
-        for pair in shared.sorted(by: { $0.time > $1.time }) where map[pair.new] == nil && !taken.contains(pair.old) {
+        for pair in shared.sorted(by: { ($0.time, -$0.new, -$0.old) > ($1.time, -$1.new, -$1.old) }) where map[pair.new] == nil && !taken.contains(pair.old) {
             map[pair.new] = pair.old
             taken.insert(pair.old)
         }
