@@ -164,16 +164,17 @@ enum LogicSteps {
         outputs: [Port(id: "item", type: .any, label: "Item"), Port(id: "index", type: .any, label: "Number"), Port(id: "count", type: .any, label: "Count")],
         defaults: ["mode": "lines"], noMap: true
     ) { run in
-        let items: [Value]
+        let items: [Value?]
         if case .text(let text)? = run.inputs["items"] {
             items = (Segment(rawValue: run.params["mode"]?.string ?? "") ?? .lines).split(text).map { .text($0) }
         } else {
-            items = run.inputs["items"]?.present ?? []
+            // A stream keeps its gaps, so the items stay in line with the stream they came from.
+            items = run.inputs["items"]?.items ?? []
         }
         return [
             "item": .stream(items),
-            "index": .stream(items.indices.map { .number(Double($0 + 1)) }),
-            "count": .number(Double(items.count)),
+            "index": .stream(items.indices.map { items[$0] == nil ? nil : .number(Double($0 + 1)) }),
+            "count": .number(Double(items.count { $0 != nil })),
         ]
     }
 

@@ -130,6 +130,15 @@ private let modelTests = Testing.ConditionTrait.enabled(
         #expect(Engine.spread(InputSteps.text, out)["text"]?.isStream == false)
     }
 
+    @Test func forEachSplitsTextAndKeepsHoles() async throws {
+        let split = try await run(LogicSteps.forEach, ["items": .text("One. Two.\nThree.")], ["mode": "lines"])
+        #expect(split["item"]?.items.map { $0?.asText } == ["One. Two.", "Three."])
+        let out = try await run(LogicSteps.forEach, ["items": .stream([.text("a"), nil, .text("c")])])
+        #expect(out["item"]?.items.map { $0?.asText } == ["a", nil, "c"])
+        #expect(out["index"]?.items.map { $0?.asNumber } == [1, nil, 3])
+        #expect(out["count"]?.asNumber == 2)
+    }
+
     @Test func ifElseKeepsHoles() async throws {
         let out = try await run(LogicSteps.ifElse, ["value": .stream([.text("en"), .text("fr"), nil])], ["op": "equals", "operand": "en"])
         #expect(out["yes"]?.items.map { $0?.asText } == ["en", nil, nil])
