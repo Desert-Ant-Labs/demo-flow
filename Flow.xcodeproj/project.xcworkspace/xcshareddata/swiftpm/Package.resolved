@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Desert-Ant-Labs/desert-ant-core.git",
       "state" : {
-        "revision" : "0e755c45499d00da0fbcdad54c048ddd91626e20",
-        "version" : "7.0.2"
+        "revision" : "3c2a6e4db114d44c1ca7becb9902ec36341b9d1e",
+        "version" : "7.0.3"
       }
     },
     {
